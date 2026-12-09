@@ -56,34 +56,38 @@ Scanned / Photographed Form
       Structured Output
 ```
 
-The current experiments focus on establishing and understanding the **handwriting-recognition component** before introducing template and field information.
+The research has now established the **handwriting-recognition, preprocessing, template-alignment, and fixed-field localization components**. The next stage reconnects these components through structured field recognition and output generation.
 
 ---
 
 # Current Research Status
 
-The project has progressed from basic TrOCR inference to a reproducible IAM handwriting-recognition baseline and systematic error analysis.
+The project has progressed from general handwritten-line recognition to a working fixed-template structured-form pipeline.
 
 Current progression:
 
 ```text
-Basic TrOCR Inference
+Basic TrOCR Inference                         ✓
         ↓
-IAM Dataset Preparation
+IAM Dataset Preparation                      ✓
         ↓
-CER / WER / Exact Match
+EXP002 — TrOCR IAM Baseline                  ✓
         ↓
-EXP002 — TrOCR IAM Baseline
+Systematic Error Analysis                    ✓
         ↓
-Systematic Error Analysis
+EXP003 — Controlled Preprocessing            ✓
         ↓
-EXP003 — Controlled Preprocessing   ← CURRENT
+Validated Otsu Improvement                   ✓
         ↓
-Template Alignment
+EXP004 — Template Alignment                  ✓
         ↓
-Field Extraction
+Real Phone-Captured Form Alignment           ✓
         ↓
-Field-Aware Recognition
+Fixed Field Recovery (35 / 35)               ✓
+        ↓
+EXP005 — Structured Field Recognition        ← NEXT
+        ↓
+Field-Aware Processing
         ↓
 Structured Output
 ```
@@ -180,154 +184,95 @@ where even a single incorrect character may make the extracted value incorrect.
 
 # EXP003 — Controlled Image Preprocessing
 
-EXP003 investigates whether conventional image preprocessing improves recognition performance from pretrained TrOCR.
+**Status: COMPLETE**
 
-## Research Question
+EXP003 evaluated Original, Grayscale, Otsu thresholding, CLAHE, and denoising using a validation-first protocol. Otsu was the only tested condition that improved CER, WER, and Exact Match simultaneously on DEV100, and the decision was then validated on the full IAM validation split before a single held-out test evaluation.
 
-> **Does controlled image preprocessing improve pretrained TrOCR recognition accuracy on IAM handwriting?**
+## Final EXP003 Results
 
-The experiment follows a validation-first protocol so that preprocessing decisions are not repeatedly optimized against the held-out IAM test set.
-
-```text
-IAM Validation Split
-        ↓
-Reproducible DEV100
-        ↓
-Visual Preprocessing Analysis
-        ↓
-Original Control
-        ↓
-Controlled Preprocessing Comparison
-        ↓
-Paired Sample-Level Analysis
-        ↓
-Full Validation Evaluation
-        ↓
-Freeze Preprocessing Decision
-        ↓
-Held-Out Test Evaluation
-```
-
----
-
-## DEV100 Experimental Setup
-
-A reproducible development subset was selected from the IAM validation split:
-
-```text
-N = 100
-random_state = 42
-```
-
-The following conditions were evaluated on exactly the same samples:
-
-```text
-Original
-Grayscale
-Otsu Thresholding
-CLAHE Contrast Enhancement
-Denoising
-```
-
-The TrOCR model, processor, decoding procedure, metrics, and sample IDs remained unchanged across conditions.
-
----
-
-## Visual Preprocessing Analysis
-
-Ten DEV100 samples were visually inspected before OCR evaluation.
-
-General observations:
-
-- Original IAM images were generally clean and readable.
-- Grayscale produced almost no visible change.
-- Otsu produced the strongest foreground/background separation.
-- CLAHE sometimes strengthened faint handwriting but also amplified background variations.
-- Denoising produced relatively subtle changes.
-
-No preprocessing method was selected based only on visual appearance.
-
----
-
-## DEV100 Results
-
-| Condition | CER | WER | Exact Match |
-|---|---:|---:|---:|
-| Original | **2.61%** | **7.27%** | **62%** |
-| Grayscale | 2.61% | 7.27% | 62% |
-| **Otsu Threshold** | **2.49%** | **6.94%** | **68%** |
-| CLAHE | 3.08% | 8.62% | 59% |
-| Denoising | 2.79% | 7.55% | 62% |
-
-Otsu thresholding was the only tested condition to improve CER, WER, and Exact Match simultaneously.
-
----
-
-## Paired Sample-Level Analysis
-
-Aggregate metrics were followed by a paired comparison against the Original prediction for every DEV100 sample.
-
-| Condition | Improved CER | Unchanged | Worsened | Recovered Exact | Lost Exact | Net Exact |
+| Dataset | Original CER | Otsu CER | Original WER | Otsu WER | Original Exact | Otsu Exact |
 |---|---:|---:|---:|---:|---:|---:|
-| Grayscale | 0 | 100 | 0 | 0 | 0 | 0 |
-| **Otsu Threshold** | **13** | 77 | 10 | **8** | 2 | **+6** |
-| CLAHE | 5 | 85 | 10 | 2 | 5 | -3 |
-| Denoising | 5 | 92 | 3 | 1 | 1 | 0 |
+| DEV100 | 2.61% | **2.49%** | 7.27% | **6.94%** | 62.00% | **68.00%** |
+| Full Validation | 3.22% | **2.58%** | 8.24% | **6.96%** | 58.48% | **64.07%** |
+| Held-Out Test | 3.33% | **2.57%** | 8.63% | **7.39%** | 56.89% | **61.96%** |
 
-For Otsu:
+Held-out paired analysis produced **114 recovered exact predictions**, **39 lost exact predictions**, and a **net gain of 75 exact predictions**.
+
+> Under the evaluated configuration, Otsu thresholding provides a reproducible overall improvement in pretrained TrOCR recognition on IAM, while remaining sample-dependent.
+
+Detailed documentation:
 
 ```text
-Original Exact:       62
-Recovered Exact:       8
-Lost Exact:            2
-Final Otsu Exact:      68
-
-Net Exact Gain:        +6
+trocr_beginner_project/experiments/EXP003_preprocessing.md
 ```
-
-The paired analysis shows that Otsu's improvement was not only an aggregate metric effect.
-
-Eight previously incorrect predictions became exactly correct, while two previously correct predictions became incorrect.
-
-However, Otsu also worsened CER for 10 samples.
-
-Therefore, the current conclusion is:
-
-> **Otsu thresholding is a promising preprocessing candidate, but it is not universally beneficial and requires evaluation on the complete IAM validation split.**
 
 ---
 
-## Current EXP003 Decision
+# EXP004 — Template Alignment for Structured Forms
 
-| Method | Current Decision |
-|---|---|
-| Grayscale | Do not advance |
-| **Otsu Threshold** | **Advance to full validation** |
-| CLAHE | Do not advance under current configuration |
-| Denoising | Do not advance under current configuration |
+**Status: COMPLETE**
 
-The next stage will compare:
+EXP004 moved the thesis from isolated handwritten lines to complete fixed-template forms. The alignment baseline uses:
 
 ```text
-Complete IAM Validation Split
-N = 1,539
-
-Original
-   vs.
-Otsu Thresholding
+Reference Template
+        +
+Incoming Form
+        ↓
+ORB Feature Matching
+        ↓
+RANSAC
+        ↓
+Homography
+        ↓
+Aligned Form
+        ↓
+Fixed Template Coordinates
+        ↓
+Field Extraction
 ```
 
-The held-out IAM test set remains untouched during preprocessing selection.
+## Stage 1 — Controlled Alignment
 
-The fixed EXP002 test baseline remains:
+Rotation, translation, scaling, perspective, and combined synthetic transformations were evaluated. Homography estimation succeeded for all five controlled conditions. Foreground IoU ranged from approximately **0.71 to 0.90**.
+
+## Stage 2 — Real Phone-Captured Forms
+
+Five handwritten forms were photographed using a phone under variations in perspective, rotation, scale, camera distance, illumination, and background.
+
+| Form | Matches | RANSAC Inliers | Inlier Ratio | Homography |
+|---|---:|---:|---:|---|
+| Form 1 | 333 | 197 | 0.592 | Success |
+| Form 2 | 364 | 229 | 0.629 | Success |
+| Form 3 | 311 | 178 | 0.572 | Success |
+| Form 4 | 318 | 176 | 0.553 | Success |
+| Form 5 | 249 | 80 | 0.321 | Success |
+
+Homography estimation succeeded for **5/5 forms**.
+
+Seven fixed template fields were then evaluated on every aligned form:
 
 ```text
-CER         3.33%
-WER         8.63%
-Exact Match 56.89%
+Name
+Date of Birth
+ID Number
+Phone
+Address
+City
+ZIP Code
 ```
 
-EXP003 is therefore still **in progress**.
+This produced **35 field-recovery cases**, and all **35/35 fields were sufficiently recovered for downstream HTR**.
+
+An important observation was that Form 5 had the lowest RANSAC inlier ratio (0.321) but still recovered all seven fields. This supports evaluating alignment using downstream field recovery rather than feature-matching statistics alone.
+
+ORB + RANSAC + homography is therefore frozen as the current alignment baseline.
+
+Detailed documentation:
+
+```text
+trocr_beginner_project/experiments/EXP004_template_alignment.md
+```
 
 ---
 
@@ -418,6 +363,24 @@ Important concepts studied:
 - encoder-only Transformer recognition
 
 HTR-VT provides an important alternative to TrOCR because it demonstrates that Transformer-based HTR does not necessarily require an autoregressive Transformer decoder or large-scale external pretraining.
+
+---
+
+## Paper 05 — Document Alignment / Homography
+
+**Character Keypoint-Based Homography Estimation in Scanned Documents for Efficient Information Extraction**
+
+This paper motivated the transition from handwritten-line recognition to reference-template alignment, homography estimation, and fixed-coordinate field extraction used in EXP004.
+
+---
+
+## Paper 06 — LayoutLM
+
+**LayoutLM: Pre-training of Text and Layout for Document Image Understanding**
+
+**Status: IN PROGRESS**
+
+The current literature review is examining how text, two-dimensional layout, and semantic field information can support document understanding and later field-aware processing.
 
 ---
 
@@ -514,13 +477,16 @@ Exact Match is especially important for structured forms because a prediction ca
 - Transformer-based HTR
 - CTC-based HTR
 - document understanding
+- ORB feature matching
+- RANSAC homography estimation
+- fixed-template alignment
+- fixed-coordinate field localization
 
-## Planned
+## Planned / Next
 
-- Template alignment
-- Field extraction
-- Structured-form dataset experiments
-- Field-aware recognition
+- Structured field recognition with TrOCR
+- Structured JSON output
+- Field-aware validation and constraints
 - Layout-aware recognition
 - Model adaptation / fine-tuning
 
@@ -530,53 +496,36 @@ Exact Match is especially important for structured forms because a prediction ca
 
 ## Completed
 
-- [x] Thesis research direction established
-- [x] Research environment setup
-- [x] GitHub research repository
-- [x] Pretrained TrOCR inference pipeline
-- [x] IAM dataset study and preparation
-- [x] IAM writer-independent split generation
-- [x] CER / WER / Exact Match implementation
-- [x] EXP002 exploratory N=20 / N=50 / N=100 evaluations
-- [x] EXP002 full IAM test-set evaluation
-- [x] EXP002 systematic error analysis
-- [x] 125-sample manual error review
-- [x] Error-category tables and figures
-- [x] TrOCR paper review
-- [x] CRNN paper review
-- [x] FUNSD paper review
-- [x] HTR-VT paper review
-- [x] EXP003 DEV100 dataset preparation
-- [x] EXP003 visual preprocessing study
-- [x] EXP003 Original DEV100 baseline
-- [x] Grayscale DEV100 evaluation
-- [x] Otsu DEV100 evaluation
-- [x] CLAHE DEV100 evaluation
-- [x] Denoising DEV100 evaluation
-- [x] EXP003 aggregate preprocessing comparison
-- [x] EXP003 paired sample-level analysis
-- [x] Otsu Exact Match transition analysis
+- [x] Thesis research direction and repository setup
+- [x] Pretrained TrOCR inference and IAM dataset preparation
+- [x] EXP002 full IAM baseline
+- [x] EXP002 systematic error analysis and 125-sample manual review
+- [x] TrOCR, CRNN, FUNSD, HTR-VT literature reviews
+- [x] EXP003 controlled preprocessing study
+- [x] EXP003 full validation and held-out test evaluation
+- [x] Otsu preprocessing decision frozen
+- [x] Document-alignment / homography literature review
+- [x] EXP004 controlled template alignment
+- [x] EXP004 real phone-captured form alignment
+- [x] 5/5 real-form homographies estimated successfully
+- [x] 35/35 predefined fields recovered after alignment
+- [x] ORB + RANSAC alignment baseline frozen
 
 ## Currently Working On
 
-- [ ] Inspect representative Otsu recoveries and regressions
-- [ ] Original vs Otsu full IAM validation evaluation
-- [ ] EXP003 full-validation paired analysis
-- [ ] Finalize EXP003 preprocessing decision
-- [ ] Continue EXP003 documentation
+- [ ] LayoutLM literature review
+- [ ] Final EXP004 documentation / repository cleanup
+- [ ] EXP005 design — structured field recognition and output
 
 ## Upcoming
 
-- [ ] Evaluate frozen EXP003 configuration on held-out IAM test set
-- [ ] Complete EXP003
-- [ ] Template/document alignment
-- [ ] Structured field extraction pipeline
-- [ ] Structured handwritten-form experiments
-- [ ] Field-aware recognition
-- [ ] Field-specific validation and constraints
-- [ ] Layout-aware recognition
-- [ ] Candidate thesis hypothesis evaluation
-- [ ] Final thesis contribution
+- [ ] Run TrOCR on aligned/extracted structured fields
+- [ ] Evaluate field-level CER / Exact Match
+- [ ] Generate structured field-value output
+- [ ] Separate alignment, extraction, and recognition errors
+- [ ] Investigate field-aware validation / constraints
+- [ ] Evaluate candidate thesis hypothesis / contribution
+- [ ] Final thesis experiments, writing, demo, and defense
 
 ---
 
@@ -589,7 +538,9 @@ ocr-thesis-handwritten-forms/
 │   ├── 01_trocr.md
 │   ├── 02_crnn.md
 │   ├── 03_funsd.md
-│   └── 04_htr_vt.md
+│   ├── 04_htr_vt.md
+│   ├── 05_document_alignment_homography.md
+│   └── 06_layoutlm.md
 │
 ├── docs/
 │
@@ -631,16 +582,19 @@ Each experiment is documented with:
 Current experiment progression:
 
 ```text
-EXP002
-Pretrained TrOCR on IAM
+EXP002 — Pretrained TrOCR on IAM              ✓
         ↓
-Systematic Error Analysis
+Systematic Error Analysis                      ✓
         ↓
-EXP003
-Controlled Image Preprocessing
+EXP003 — Controlled Image Preprocessing        ✓
         ↓
-Future
-Template Alignment / Field Extraction
+EXP004 — Template Alignment                    ✓
+        ↓
+Real Phone Forms + Fixed Field Recovery        ✓
+        ↓
+EXP005 — Structured Field Recognition          ← NEXT
+        ↓
+Field-Aware Processing / Structured Output
 ```
 
 ---
@@ -667,36 +621,31 @@ The final hypothesis will be selected based on literature review and controlled 
 
 # Current Focus
 
-**November 2026**
+**December 2026**
 
-> Complete EXP003 by validating the promising Otsu preprocessing result on the complete IAM validation split, then transition from general handwritten-line recognition toward template alignment, structured field extraction, and field-aware recognition.
+> Transition from the completed EXP004 alignment baseline into EXP005, connecting aligned fixed-template field crops with TrOCR recognition and structured output.
 
-The current research progression is:
+Current progression:
 
 ```text
-EXP002
-General HTR Baseline
-        ✓
+EXP002 — General HTR Baseline                  ✓
         ↓
-Systematic Error Analysis
-        ✓
+EXP003 — Controlled Preprocessing              ✓
         ↓
-EXP003
-Controlled Preprocessing
-        ← CURRENT
+EXP004 — Template Alignment                    ✓
         ↓
-Template Alignment
+5/5 Real Forms + 35/35 Field Recovery          ✓
         ↓
-Field Extraction
+LayoutLM Literature Review                     ← CURRENT
         ↓
-Field-Aware Recognition
+EXP005 — Structured Field Recognition          ← NEXT
+        ↓
+Field-Aware Validation
         ↓
 Structured Output
 ```
 
-Following feedback from the thesis midterm review, the remaining work will increasingly focus on clearly identifying and evaluating the thesis contribution beyond the use of an existing HTR model.
-
-The baseline and preprocessing experiments provide the experimental foundation for that contribution.
+Following thesis midterm feedback, the remaining work increasingly focuses on demonstrating the thesis contribution through the complete structured-form pipeline, controlled evaluation, error decomposition, and field-aware processing rather than only applying an existing HTR model.
 
 ---
 

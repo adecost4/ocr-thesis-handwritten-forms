@@ -180,206 +180,136 @@ results/exp002/
 
 # EXP003 — Controlled Image Preprocessing
 
-EXP003 evaluates whether conventional image preprocessing improves pretrained TrOCR recognition performance.
+**Status: COMPLETE**
 
-## Research Question
+EXP003 evaluated whether conventional image preprocessing improves pretrained TrOCR recognition performance using a validation-first protocol.
 
-> Does controlled image preprocessing improve pretrained TrOCR recognition accuracy on IAM handwriting?
+## Cross-Stage Results
 
----
-
-## Experimental Protocol
-
-Preprocessing development uses the IAM validation split.
-
-A reproducible DEV100 subset was created using:
-
-```text
-N = 100
-random_state = 42
-```
-
-The workflow is:
-
-```text
-IAM Validation
-        ↓
-DEV100
-        ↓
-Visual Analysis
-        ↓
-Original Baseline
-        ↓
-Grayscale / Otsu / CLAHE / Denoising
-        ↓
-Aggregate Comparison
-        ↓
-Paired Sample-Level Analysis
-        ↓
-Select Candidate
-        ↓
-Full Validation
-        ↓
-Freeze Decision
-        ↓
-Held-Out Test
-```
-
-The test set is not used for preprocessing selection.
-
----
-
-## DEV100 Control
-
-Original images:
-
-```text
-Samples:       100
-CER:           2.61%
-WER:           7.27%
-Exact Match:   62%
-Exact:         62 / 100
-```
-
----
-
-## DEV100 Controlled Comparison
-
-| Condition | CER | WER | Exact Match |
-|---|---:|---:|---:|
-| Original | 2.61% | 7.27% | 62% |
-| Grayscale | 2.61% | 7.27% | 62% |
-| **Otsu Threshold** | **2.49%** | **6.94%** | **68%** |
-| CLAHE | 3.08% | 8.62% | 59% |
-| Denoising | 2.79% | 7.55% | 62% |
-
----
-
-## Paired DEV100 Analysis
-
-| Condition | Improved | Unchanged | Worsened | Recovered Exact | Lost Exact | Net Exact |
+| Dataset | Original CER | Otsu CER | Original WER | Otsu WER | Original Exact | Otsu Exact |
 |---|---:|---:|---:|---:|---:|---:|
-| Grayscale | 0 | 100 | 0 | 0 | 0 | 0 |
-| Otsu Threshold | 13 | 77 | 10 | 8 | 2 | **+6** |
-| CLAHE | 5 | 85 | 10 | 2 | 5 | -3 |
-| Denoising | 5 | 92 | 3 | 1 | 1 | 0 |
+| DEV100 | 2.61% | **2.49%** | 7.27% | **6.94%** | 62.00% | **68.00%** |
+| Full Validation | 3.22% | **2.58%** | 8.24% | **6.96%** | 58.48% | **64.07%** |
+| Held-Out Test | 3.33% | **2.57%** | 8.63% | **7.39%** | 56.89% | **61.96%** |
 
-Otsu Exact Match transitions:
+Held-out paired analysis:
 
 ```text
-Original exact:       62
-Original non-exact:   38
+Improved CER:      251
+Unchanged CER:   1,117
+Worsened CER:      112
+Recovered Exact:   114
+Lost Exact:         39
+Net Exact Gain:    +75
+```
 
-Stayed exact:         60
-Recovered exact:       8
-Lost exact:            2
-Stayed non-exact:     30
+Otsu was selected using validation evidence, frozen, and then evaluated on the held-out IAM test set.
 
-Otsu exact:            68
-Net Exact Gain:        +6
+Detailed documentation:
+
+```text
+experiments/EXP003_preprocessing.md
+```
+
+Notebook:
+
+```text
+notebooks/04_exp003_preprocessing.ipynb
 ```
 
 ---
 
-## Current EXP003 Decision
+# EXP004 — Template Alignment for Structured Forms
 
-Otsu thresholding is the only tested method that:
+**Status: COMPLETE**
 
-- reduced CER,
-- reduced WER,
-- increased Exact Match,
-- and produced a positive paired Exact Match gain.
+EXP004 evaluates whether fixed-template forms can be aligned to a canonical digital reference accurately enough for predefined field extraction.
 
-However:
+## Alignment Pipeline
 
 ```text
-CER improved: 13
-CER worsened: 10
+Reference Template
+        +
+Incoming Form
+        ↓
+ORB Feature Matching
+        ↓
+RANSAC
+        ↓
+Homography
+        ↓
+Perspective Warp
+        ↓
+Aligned Form
+        ↓
+Fixed Field Coordinates
 ```
 
-so Otsu is not universally beneficial.
+## Stage 1 — Controlled Transformations
+
+| Distortion | Matches | Inliers | Inlier Ratio | Foreground IoU |
+|---|---:|---:|---:|---:|
+| Rotation 5° | 770 | 561 | 0.729 | 0.820 |
+| Translation | 843 | 807 | 0.957 | 0.903 |
+| Scale 0.90 | 629 | 311 | 0.494 | 0.762 |
+| Perspective | 720 | 413 | 0.574 | 0.840 |
+| Combined | 621 | 340 | 0.548 | 0.708 |
+
+Homography estimation succeeded for all five controlled conditions.
+
+## Stage 2 — Real Phone-Captured Forms
+
+| Form | Matches | Inliers | Inlier Ratio | Homography |
+|---|---:|---:|---:|---|
+| Form 1 | 333 | 197 | 0.592 | Success |
+| Form 2 | 364 | 229 | 0.629 | Success |
+| Form 3 | 311 | 178 | 0.572 | Success |
+| Form 4 | 318 | 176 | 0.553 | Success |
+| Form 5 | 249 | 80 | 0.321 | Success |
+
+Homography estimation succeeded for **5/5 forms**.
+
+Seven fixed fields were evaluated on every aligned form:
+
+```text
+Name
+Date of Birth
+ID Number
+Phone
+Address
+City
+ZIP Code
+```
+
+Field-recovery result:
+
+```text
+Forms:                 5
+Fields per form:       7
+Total field cases:    35
+Recovered:            35
+Failed:                0
+Field recovery:      100%
+```
+
+Form 5 produced the lowest RANSAC inlier ratio (0.321) but still recovered all 7 fields, demonstrating why downstream field recovery is a useful task-oriented alignment measure.
 
 Current decision:
 
 ```text
-Grayscale       → stop
-Otsu            → advance
-CLAHE           → stop under current configuration
-Denoising       → stop under current configuration
+ORB + RANSAC + Homography → freeze as current alignment baseline
 ```
 
----
-
-## Next Stage
-
-Evaluate:
+Detailed documentation:
 
 ```text
-Original
-vs.
-Otsu Thresholding
+experiments/EXP004_template_alignment.md
 ```
 
-on the complete:
+Notebook:
 
 ```text
-IAM Validation
-N = 1,539
-```
-
-Then perform:
-
-```text
-aggregate comparison
-+
-paired sample-level analysis
-```
-
-before freezing the preprocessing decision.
-
-Only the frozen preprocessing configuration will be evaluated on the held-out:
-
-```text
-IAM Test
-N = 1,480
-```
-
----
-
-## EXP003 Files
-
-```text
-notebooks/
-└── 04_exp003_preprocessing.ipynb
-
-src/
-└── preprocessing.py
-
-experiments/
-└── EXP003_preprocessing.md
-
-outputs/
-└── exp003/
-    ├── validation_dev100.csv
-    └── dev100/
-        ├── original.csv
-        ├── grayscale.csv
-        ├── otsu.csv
-        ├── clahe.csv
-        ├── denoise.csv
-        ├── comparison.csv
-        └── paired_analysis/
-            ├── grayscale_paired.csv
-            ├── otsu_threshold_paired.csv
-            ├── clahe_paired.csv
-            ├── denoising_paired.csv
-            └── paired_summary.csv
-```
-
-Detailed methodology and interpretation:
-
-```text
-experiments/EXP003_preprocessing.md
+notebooks/05_exp004_template_alignment.ipynb
 ```
 
 ---
@@ -396,8 +326,16 @@ outputs/
 │   ├── n100/
 │   └── iam_test/
 │
-└── exp003/
-    └── dev100/
+├── exp003/
+│   ├── dev100/
+│   ├── full_validation/
+│   └── held_out_test/
+│
+└── exp004/
+    ├── aligned/
+    ├── fields/
+    ├── figures/
+    └── real_phone/
 ```
 
 EXP002 output files include:
@@ -429,76 +367,59 @@ results = analyzed research findings
 
 ---
 
-### EXP003 Completed So Far
+### EXP003 — Complete
 
-- [x] OpenCV preprocessing implementation
-- [x] Reproducible DEV100 selection
-- [x] Visual preprocessing comparison
-- [x] Original DEV100 TrOCR baseline
-- [x] Grayscale DEV100 evaluation
-- [x] Otsu DEV100 evaluation
-- [x] CLAHE DEV100 evaluation
-- [x] Denoising DEV100 evaluation
-- [x] Aggregate CER / WER / Exact Match comparison
-- [x] Paired sample-level comparison
-- [x] Exact Match transition analysis
-- [x] Otsu selected as full-validation candidate
+- [x] DEV100 controlled preprocessing comparison
+- [x] Paired sample-level analysis
+- [x] Full IAM validation evaluation
+- [x] Otsu preprocessing decision frozen
+- [x] Held-out IAM test evaluation
+- [x] Final EXP003 conclusion
 
-### In Progress
+### EXP004 — Complete
 
-- [ ] Inspect representative Otsu recoveries and regressions
-- [ ] Full-validation Original evaluation
-- [ ] Full-validation Otsu evaluation
-- [ ] Full-validation paired analysis
+- [x] Controlled geometric alignment
+- [x] ORB + RANSAC + homography pipeline
+- [x] Fixed-coordinate field demonstration
+- [x] Five real phone-captured forms evaluated
+- [x] 5/5 successful homographies
+- [x] Seven fixed field ROIs defined
+- [x] 35/35 field-recovery cases passed
+- [x] ORB alignment baseline frozen
+- [x] Final EXP004 conclusion
 
-### Next Steps
+### Current / Next
 
-- [ ] Freeze EXP003 preprocessing decision
-- [ ] Evaluate frozen configuration on held-out IAM test set
-- [ ] Complete EXP003 documentation
-- [ ] Begin template/document alignment
-- [ ] Build structured field extraction pipeline
-- [ ] Investigate field-aware recognition
-- [ ] Evaluate field-specific constraints
-- [ ] Develop final thesis hypothesis/contribution
+- [ ] Complete LayoutLM literature review
+- [ ] Begin EXP005 — Structured Field Recognition
+- [ ] Apply TrOCR to extracted handwritten fields
+- [ ] Evaluate field-level recognition
+- [ ] Produce structured field-value output
+- [ ] Investigate field-aware validation / constraints
+- [ ] Evaluate final thesis hypothesis / contribution
 
 ---
 
 ## Research Progression
 
-The project now follows:
-
 ```text
-Basic TrOCR Inference
-        │
-        ▼
-OCR Evaluation Metrics
-        │
-        ▼
-IAM Dataset Preparation
-        │
-        ▼
-EXP002 TrOCR Baseline
-        │
-        ▼
-Systematic Error Analysis
-        │
-        ▼
-EXP003 Controlled Preprocessing
-        │
-        ▼
-Template Alignment
-        │
-        ▼
-Field Extraction
-        │
-        ▼
+EXP002 — TrOCR IAM Baseline                    ✓
+        ↓
+Systematic Error Analysis                      ✓
+        ↓
+EXP003 — Controlled Preprocessing              ✓
+        ↓
+Validated Otsu Improvement                     ✓
+        ↓
+EXP004 — Template Alignment                    ✓
+        ↓
+5/5 Real Forms + 35/35 Field Recovery          ✓
+        ↓
+EXP005 — Structured Field Recognition          ← NEXT
+        ↓
 Field / Layout Context
-        │
-        ▼
+        ↓
 Structured Output
 ```
 
-The purpose of EXP003 is not to assume preprocessing improves OCR.
-
-Instead, it tests whether controlled transformations produce measurable improvement relative to an unchanged baseline.
+The purpose of EXP004 was not to establish ORB as the universally best alignment algorithm. It established a working, evaluated alignment baseline that can now be connected to the handwriting-recognition pipeline in EXP005.
