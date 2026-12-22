@@ -62,35 +62,33 @@ The research has now established the **handwriting-recognition, preprocessing, t
 
 # Current Research Status
 
-The project has progressed from general handwritten-line recognition to a working fixed-template structured-form pipeline.
-
-Current progression:
+The project has progressed from general handwritten-line recognition to a complete development-stage fixed-template structured-form pipeline. The current method is now frozen before evaluation on a new unseen handwritten-form dataset.
 
 ```text
-Basic TrOCR Inference                         ✓
+EXP002 — TrOCR IAM Baseline                         ✓
         ↓
-IAM Dataset Preparation                      ✓
+Systematic Error Analysis                           ✓
         ↓
-EXP002 — TrOCR IAM Baseline                  ✓
+EXP003 — Controlled Preprocessing                   ✓
         ↓
-Systematic Error Analysis                    ✓
+Validated Otsu Improvement                          ✓
         ↓
-EXP003 — Controlled Preprocessing            ✓
+EXP004 — Template Alignment                         ✓
         ↓
-Validated Otsu Improvement                   ✓
+Real Phone Forms + Fixed Field Recovery (35/35)     ✓
         ↓
-EXP004 — Template Alignment                  ✓
+EXP005 — Structured Field Recognition               ✓
         ↓
-Real Phone-Captured Form Alignment           ✓
+EXP006-A — Field-Aware Validation / Normalization   ✓
         ↓
-Fixed Field Recovery (35 / 35)               ✓
+Final Pipeline Freeze                               ✓
         ↓
-EXP005 — Structured Field Recognition        ← NEXT
+Expanded Unseen Evaluation (target: 20 forms)       IN PROGRESS
         ↓
-Field-Aware Processing
-        ↓
-Structured Output
+Final Results + Thesis / Publication Writing        NEXT
 ```
+
+The original five phone captures are treated as development/feasibility data. The final evaluation will use new handwritten forms collected after the method freeze.
 
 ---
 
@@ -276,6 +274,60 @@ trocr_beginner_project/experiments/EXP004_template_alignment.md
 
 ---
 
+# EXP005 — Structured Field Recognition
+
+**Status: COMPLETE**
+
+EXP005 connected the EXP004 aligned field crops to pretrained TrOCR and evaluated four controlled field-recognition conditions: raw crops, raw + Otsu, template-border suppression, and template-border suppression + Otsu.
+
+The strongest configuration was **template-border suppression + Otsu**:
+
+| Metric | Result |
+|---|---:|
+| Average CER | **25.61%** |
+| Average WER | **112.14%** |
+| Exact Fields | **4 / 35** |
+| Exact Field Match | **11.43%** |
+| Exact Documents | **0 / 5** |
+
+The key finding was that successful localization did not guarantee successful recognition: EXP004 recovered all 35/35 fields, while EXP005-C recognized only 4/35 fields exactly.
+
+Detailed documentation:
+
+```text
+trocr_beginner_project/experiments/EXP005_structured_field_recognition.md
+```
+
+---
+
+# EXP006-A — Field-Aware Validation and Deterministic Normalization
+
+**Status: COMPLETE**
+
+EXP006-A tested whether known field identity and predefined field-format constraints could improve the frozen EXP005-C predictions without retraining TrOCR and without using ground truth for correction.
+
+| Metric | EXP005-C | EXP006-A |
+|---|---:|---:|
+| Average CER | 25.61% | **15.17%** |
+| Average WER | 112.14% | **62.14%** |
+| Exact Fields | 4 / 35 | **17 / 35** |
+| Exact Field Match | 11.43% | **48.57%** |
+| Format-valid Fields | 11 / 35 | **27 / 35** |
+| Exact Documents | 0 / 5 | 0 / 5 |
+
+Paired analysis showed **13 recovered exact fields, 0 lost exact fields, 17 CER improvements, and 0 CER regressions**.
+
+These are development-set results, not final held-out performance. They motivate the current thesis contribution direction: combining template-derived geometric structure and field identity with general pretrained HTR.
+
+Detailed documentation:
+
+```text
+trocr_beginner_project/experiments/EXP006A_field_aware_validation.md
+trocr_beginner_project/experiments/FINAL_PIPELINE_CONFIG.md
+```
+
+---
+
 # Literature Review
 
 ## Paper 01 — TrOCR
@@ -378,9 +430,9 @@ This paper motivated the transition from handwritten-line recognition to referen
 
 **LayoutLM: Pre-training of Text and Layout for Document Image Understanding**
 
-**Status: IN PROGRESS**
+**Status: COMPLETE**
 
-The current literature review is examining how text, two-dimensional layout, and semantic field information can support document understanding and later field-aware processing.
+The review reinforced the thesis direction that document understanding depends not only on recognized text but also on two-dimensional layout, field identity, and document structure. These ideas directly informed the field-aware processing investigated in EXP006-A.
 
 ---
 
@@ -482,13 +534,16 @@ Exact Match is especially important for structured forms because a prediction ca
 - fixed-template alignment
 - fixed-coordinate field localization
 
-## Planned / Next
+## Current / Next
 
-- Structured field recognition with TrOCR
-- Structured JSON output
-- Field-aware validation and constraints
-- Layout-aware recognition
-- Model adaptation / fine-tuning
+- Expanded unseen structured-form evaluation (target: ~20 forms / 140 fields)
+- Multiple-writer handwriting variation
+- Frozen EXP005-C vs EXP006-A comparison
+- Paired, per-field, document-level, and error analysis
+- Final thesis results and contribution freeze
+- Thesis and publication writing
+
+Potential future work includes TrOCR fine-tuning, CRNN/HTR-VT comparisons, LayoutLM-style models, additional OCR architectures, and broader noise/robustness studies.
 
 ---
 
@@ -497,35 +552,34 @@ Exact Match is especially important for structured forms because a prediction ca
 ## Completed
 
 - [x] Thesis research direction and repository setup
-- [x] Pretrained TrOCR inference and IAM dataset preparation
-- [x] EXP002 full IAM baseline
-- [x] EXP002 systematic error analysis and 125-sample manual review
-- [x] TrOCR, CRNN, FUNSD, HTR-VT literature reviews
-- [x] EXP003 controlled preprocessing study
-- [x] EXP003 full validation and held-out test evaluation
-- [x] Otsu preprocessing decision frozen
-- [x] Document-alignment / homography literature review
-- [x] EXP004 controlled template alignment
-- [x] EXP004 real phone-captured form alignment
-- [x] 5/5 real-form homographies estimated successfully
-- [x] 35/35 predefined fields recovered after alignment
-- [x] ORB + RANSAC alignment baseline frozen
+- [x] EXP002 pretrained TrOCR IAM baseline
+- [x] EXP002 systematic error analysis
+- [x] EXP003 controlled preprocessing + held-out evaluation
+- [x] EXP004 template alignment and 35/35 field recovery
+- [x] LayoutLM literature review
+- [x] EXP005 structured field recognition
+- [x] EXP005 template-border suppression + Otsu selection
+- [x] EXP006-A deterministic field-aware normalization / validation
+- [x] Structured JSON output
+- [x] Final pipeline configuration frozen
 
 ## Currently Working On
 
-- [ ] LayoutLM literature review
-- [ ] Final EXP004 documentation / repository cleanup
-- [ ] EXP005 design — structured field recognition and output
+- [ ] Collect ~20 new handwritten evaluation forms
+- [ ] Include multiple writers / natural handwriting variation
+- [ ] Freeze evaluation ground truth before inference
+- [ ] Run the frozen pipeline on unseen forms
 
 ## Upcoming
 
-- [ ] Run TrOCR on aligned/extracted structured fields
-- [ ] Evaluate field-level CER / Exact Match
-- [ ] Generate structured field-value output
-- [ ] Separate alignment, extraction, and recognition errors
-- [ ] Investigate field-aware validation / constraints
-- [ ] Evaluate candidate thesis hypothesis / contribution
-- [ ] Final thesis experiments, writing, demo, and defense
+- [ ] Final EXP005-C vs EXP006-A evaluation
+- [ ] Paired and statistical analysis
+- [ ] Per-field / document-level evaluation
+- [ ] Final failure and robustness analysis
+- [ ] `FINAL_RESULTS.md`
+- [ ] Thesis writing and advisor review
+- [ ] Publication manuscript preparation
+- [ ] Demo and defense preparation
 
 ---
 
@@ -582,70 +636,74 @@ Each experiment is documented with:
 Current experiment progression:
 
 ```text
-EXP002 — Pretrained TrOCR on IAM              ✓
+EXP002 — Pretrained TrOCR on IAM                  ✓
         ↓
-Systematic Error Analysis                      ✓
+Systematic Error Analysis                         ✓
         ↓
-EXP003 — Controlled Image Preprocessing        ✓
+EXP003 — Controlled Image Preprocessing           ✓
         ↓
-EXP004 — Template Alignment                    ✓
+EXP004 — Template Alignment                       ✓
         ↓
-Real Phone Forms + Fixed Field Recovery        ✓
+EXP005 — Structured Field Recognition             ✓
         ↓
-EXP005 — Structured Field Recognition          ← NEXT
+EXP006-A — Field-Aware Processing                 ✓
         ↓
-Field-Aware Processing / Structured Output
+Final Pipeline Freeze                             ✓
+        ↓
+Expanded Unseen Evaluation                        IN PROGRESS
 ```
 
 ---
 
-# Research Hypothesis Development
+# Current Thesis Contribution Direction
 
-The final thesis hypothesis has not yet been fixed.
+The development experiments now support a focused research question:
 
-Current candidate directions include:
+> **Can template-derived geometric structure and predefined field identity/format information improve structured handwritten-form recognition beyond general pretrained HTR without retraining the underlying recognition model?**
 
-1. **Field-aware recognition** — using field type, expected character set, expected format, or other field constraints to reduce recognition errors.
+The current development evidence is:
 
-2. **Template-aware recognition** — exploiting known fixed-form structure during field extraction and recognition.
+```text
+EXP004
+35 / 35 fields localized
+        ↓
+EXP005-C
+CER = 25.61%
+Exact Field Match = 11.43%
+        ↓
+EXP006-A
+CER = 15.17%
+Exact Field Match = 48.57%
+Recovered Exact = +13
+Lost Exact = 0
+```
 
-3. **Preprocessing and robustness** — measuring whether targeted preprocessing improves recognition under image degradation.
-
-4. **Model adaptation** — adapting pretrained handwriting models to structured-form handwriting.
-
-5. **Recognition architecture** — investigating differences between autoregressive recognition and encoder+CTC approaches.
-
-The final hypothesis will be selected based on literature review and controlled experimental evidence.
+The method is now frozen. The strength of the final thesis claim will be determined by evaluation on newly collected unseen forms rather than by further tuning on the development cases.
 
 ---
 
 # Current Focus
 
-**December 2026**
+**December 2026 — Winter Break**
 
-> Transition from the completed EXP004 alignment baseline into EXP005, connecting aligned fixed-template field crops with TrOCR recognition and structured output.
-
-Current progression:
+> Finalize the research evidence early by evaluating the frozen structured-form pipeline on a larger unseen, multiple-writer dataset before shifting the primary focus to thesis and publication writing.
 
 ```text
-EXP002 — General HTR Baseline                  ✓
+EXP002–EXP006-A Development Experiments          ✓
+Final Pipeline Configuration                     ✓ FROZEN
         ↓
-EXP003 — Controlled Preprocessing              ✓
+Collect ~20 New Handwritten Forms                ← CURRENT
         ↓
-EXP004 — Template Alignment                    ✓
+Freeze Evaluation Ground Truth
         ↓
-5/5 Real Forms + 35/35 Field Recovery          ✓
+Run Frozen Pipeline Once
         ↓
-LayoutLM Literature Review                     ← CURRENT
+Final Paired / Per-Field / Error Analysis
         ↓
-EXP005 — Structured Field Recognition          ← NEXT
+Research Freeze
         ↓
-Field-Aware Validation
-        ↓
-Structured Output
+Thesis + Publication
 ```
-
-Following thesis midterm feedback, the remaining work increasingly focuses on demonstrating the thesis contribution through the complete structured-form pipeline, controlled evaluation, error decomposition, and field-aware processing rather than only applying an existing HTR model.
 
 ---
 
@@ -656,9 +714,11 @@ Following thesis midterm feedback, the remaining work increasingly focuses on de
 | Aug–Sep 2026 | HTR foundations, TrOCR, CRNN, IAM |
 | Oct 2026 | IAM baseline, systematic error analysis, preprocessing |
 | Oct–Nov 2026 | Template alignment and field extraction |
-| Nov–Dec 2026 | Structured-form experiments and hypothesis development |
-| Jan–Mar 2027 | Main experiments and evaluation |
-| Mar–May 2027 | Thesis writing, publication, demo and defense |
+| Nov–Dec 2026 | Structured-form recognition, field-aware contribution, pipeline freeze |
+| Winter Break | Expanded unseen evaluation and final research analysis |
+| Jan–Feb 2027 | Thesis drafting, advisor revisions, publication preparation |
+| Mar 2027 | Target defense preparation / defense, subject to advisor and program requirements |
+| Apr–May 2027 | Buffer for final revisions, submission, and graduation requirements |
 
 ---
 
@@ -703,4 +763,4 @@ Local IAM manifests can be regenerated using the provided preparation scripts.
 
 This repository contains ongoing academic research as part of a Master's thesis.
 
-Results, hypotheses, and conclusions should be considered preliminary until the research is completed.
+Development-set results are preliminary until the frozen pipeline is evaluated on the expanded unseen dataset. Final thesis conclusions will be based on that evaluation.

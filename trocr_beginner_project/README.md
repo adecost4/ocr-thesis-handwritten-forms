@@ -314,6 +314,90 @@ notebooks/05_exp004_template_alignment.ipynb
 
 ---
 
+# EXP005 — Structured Field Recognition
+
+**Status: COMPLETE**
+
+EXP005 connected the aligned fixed-template fields to TrOCR and evaluated four recognition conditions. The strongest development configuration was **template-border suppression + Otsu**.
+
+| Metric | EXP005-C Result |
+|---|---:|
+| Fields | 35 |
+| Average CER | **25.61%** |
+| Average WER | **112.14%** |
+| Exact Fields | **4 / 35** |
+| Exact Field Match | **11.43%** |
+| Exact Documents | **0 / 5** |
+
+Detailed documentation:
+
+```text
+experiments/EXP005_structured_field_recognition.md
+```
+
+Notebook:
+
+```text
+notebooks/06_exp005_structured_field_recognition.ipynb
+```
+
+---
+
+# EXP006-A — Field-Aware Validation and Deterministic Normalization
+
+**Status: COMPLETE**
+
+EXP006-A applies predefined field identity and format constraints to frozen EXP005-C predictions. The transformations are deterministic and do not use ground truth to guess missing or incorrectly recognized characters.
+
+| Metric | EXP005-C | EXP006-A |
+|---|---:|---:|
+| Average CER | 25.61% | **15.17%** |
+| Average WER | 112.14% | **62.14%** |
+| Exact Fields | 4 / 35 | **17 / 35** |
+| Exact Field Match | 11.43% | **48.57%** |
+| Format-valid | 11 / 35 | **27 / 35** |
+| Exact Documents | 0 / 5 | 0 / 5 |
+
+Paired development analysis:
+
+```text
+Recovered Exact: 13
+Stayed Exact:     4
+Lost Exact:       0
+Net Exact Gain: +13
+
+CER Improved:    17
+CER Unchanged:   18
+CER Worsened:     0
+```
+
+These results motivate the thesis contribution but are explicitly treated as development results because the rules were developed while inspecting these cases.
+
+Detailed documentation:
+
+```text
+experiments/EXP006A_field_aware_validation.md
+experiments/FINAL_PIPELINE_CONFIG.md
+```
+
+Notebook:
+
+```text
+notebooks/07_exp006_field_aware_validation.ipynb
+```
+
+---
+
+# Final Evaluation — In Progress
+
+The pipeline is frozen before evaluating a new dataset. The target is approximately **20 new handwritten forms × 7 fields = 140 unseen field cases**, preferably from multiple writers.
+
+The final evaluation will compare the frozen EXP005-C baseline with EXP006-A using CER, WER, Exact Field Match, Document Exact Match, paired transitions, per-field results, format-validation diagnostics, and final error analysis.
+
+No pipeline parameters or field-aware rules will be changed after inspecting the new evaluation predictions.
+
+---
+
 # Experiment Outputs
 
 Experiment outputs are stored separately to preserve reproducibility.
@@ -388,15 +472,37 @@ results = analyzed research findings
 - [x] ORB alignment baseline frozen
 - [x] Final EXP004 conclusion
 
+### EXP005 — Complete
+
+- [x] Structured field crops connected to TrOCR
+- [x] Raw / Otsu / border-suppressed / border-suppressed+Otsu comparison
+- [x] Ground-truth field evaluation
+- [x] Per-field and document-level analysis
+- [x] Structured output
+- [x] Final EXP005 conclusion
+
+### EXP006-A — Complete
+
+- [x] Predefined field schemas
+- [x] Deterministic normalization
+- [x] Format validation
+- [x] Paired EXP005-C comparison
+- [x] Per-field analysis
+- [x] Validation-only diagnostic
+- [x] Structured JSON with provenance
+- [x] Final EXP006-A conclusion
+- [x] Final pipeline frozen
+
 ### Current / Next
 
-- [ ] Complete LayoutLM literature review
-- [ ] Begin EXP005 — Structured Field Recognition
-- [ ] Apply TrOCR to extracted handwritten fields
-- [ ] Evaluate field-level recognition
-- [ ] Produce structured field-value output
-- [ ] Investigate field-aware validation / constraints
-- [ ] Evaluate final thesis hypothesis / contribution
+- [ ] Collect ~20 unseen handwritten forms
+- [ ] Freeze evaluation ground truth
+- [ ] Run frozen pipeline without retuning
+- [ ] Final paired / statistical analysis
+- [ ] Per-field and document-level evaluation
+- [ ] Final error / robustness analysis
+- [ ] Freeze final research results
+- [ ] Thesis and publication writing
 
 ---
 
@@ -409,17 +515,19 @@ Systematic Error Analysis                      ✓
         ↓
 EXP003 — Controlled Preprocessing              ✓
         ↓
-Validated Otsu Improvement                     ✓
-        ↓
 EXP004 — Template Alignment                    ✓
         ↓
-5/5 Real Forms + 35/35 Field Recovery          ✓
+35 / 35 Development Fields Recovered           ✓
         ↓
-EXP005 — Structured Field Recognition          ← NEXT
+EXP005 — Structured Field Recognition          ✓
         ↓
-Field / Layout Context
+EXP006-A — Field-Aware Processing              ✓
         ↓
-Structured Output
+Final Pipeline Freeze                          ✓
+        ↓
+Expanded Unseen Evaluation                     IN PROGRESS
+        ↓
+Final Results / Thesis / Publication           NEXT
 ```
 
-The purpose of EXP004 was not to establish ORB as the universally best alignment algorithm. It established a working, evaluated alignment baseline that can now be connected to the handwriting-recognition pipeline in EXP005.
+EXP004–EXP006 establish the development-stage end-to-end pipeline. The current priority is no longer adding new components; it is evaluating the frozen method on unseen handwriting and determining whether the field-aware improvement generalizes beyond the development cases.
