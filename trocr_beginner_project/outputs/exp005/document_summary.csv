@@ -1,0 +1,11 @@
+condition,form_id,exact_fields,total_fields,document_exact,average_cer
+original,Form1,1,7,False,0.36428571428571427
+original,Form2,0,7,False,0.31031746031746027
+original,Form3,0,7,False,0.45213675213675214
+original,Form4,0,7,False,0.3324263038548753
+original,Form5,1,7,False,0.2103174603174603
+otsu,Form1,1,7,False,0.5595238095238094
+otsu,Form2,0,7,False,0.36712018140589564
+otsu,Form3,0,7,False,0.27832722832722834
+otsu,Form4,0,7,False,0.2657596371882086
+otsu,Form5,0,7,False,0.3021541950113379

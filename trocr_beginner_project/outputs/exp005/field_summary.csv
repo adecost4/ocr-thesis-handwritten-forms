@@ -1,0 +1,15 @@
+condition,field_name,samples,average_cer,average_wer,exact_fields,exact_rate,compact_exact_rate
+original,ADDRESS,5,0.22746031746031745,0.5,0,0.0,0.0
+original,CITY,5,0.5523809523809524,1.6,0,0.0,0.0
+original,DATE OF BIRTH,5,0.36,1.8,0,0.0,0.0
+original,ID NUMBER,5,0.16,0.8,1,0.2,0.2
+original,NAME,5,0.1641025641025641,0.4,1,0.2,0.2
+original,PHONE,5,0.2333333333333333,1.6,0,0.0,0.0
+original,ZIP CODE,5,0.64,1.0,0,0.0,0.0
+otsu,ADDRESS,5,0.29126984126984123,0.85,0,0.0,0.0
+otsu,CITY,5,0.31666666666666665,1.2,0,0.0,0.0
+otsu,DATE OF BIRTH,5,0.43999999999999995,2.8,0,0.0,0.0
+otsu,ID NUMBER,5,0.14,1.0,0,0.0,0.0
+otsu,NAME,5,0.1641025641025641,0.4,1,0.2,0.2
+otsu,PHONE,5,0.25,1.4,0,0.0,0.0
+otsu,ZIP CODE,5,0.8800000000000001,2.0,0,0.0,0.0

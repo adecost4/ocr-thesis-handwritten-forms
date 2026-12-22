@@ -1,0 +1,36 @@
+form_id,field_name,ground_truth,raw_prediction,field_aware_prediction,raw_cer,fa_cer,raw_wer,fa_wer,raw_exact,fa_exact,raw_casefold_exact,fa_casefold_exact,raw_format_valid,fa_schema_valid,actions
+Form1,ADDRESS,1275 W University Dr,1275 W University Dr.,1275 W University Dr.,0.05,0.05,0.25,0.25,False,False,False,False,True,True,none
+Form1,CITY,Scotsdale,Scotdale -,Scotdale,0.3333333333333333,0.1111111111111111,2.0,1.0,False,False,False,False,False,True,strip_edge_nonletters
+Form1,DATE OF BIRTH,12/05/2002,"12/05,2002",12/05/2002,0.1,0.0,1.0,0.0,False,True,False,True,False,True,canonicalize_date_from_8_recognized_digits
+Form1,ID NUMBER,7314214141,731421414I.,731421414I.,0.2,0.2,1.0,1.0,False,False,False,False,False,False,none
+Form1,NAME,John Smith,John Smith,John Smith,0.0,0.0,0.0,0.0,True,True,True,True,True,True,none
+Form1,PHONE,455-273-4414,4. 455-273-4414,4. 455-273-4414,0.25,0.25,1.0,1.0,False,False,False,False,False,False,none
+Form1,ZIP CODE,85122,"0,000","0,000",1.0,1.0,1.0,1.0,False,False,False,False,False,False,none
+Form2,ADDRESS,725 E Rural Rd,725 E Rural Rd. I,725 E Rural Rd. I,0.21428571428571427,0.21428571428571427,0.5,0.5,False,False,False,False,True,True,none
+Form2,CITY,Gilbert,Gilbert VI,Gilbert VI,0.42857142857142855,0.42857142857142855,1.0,1.0,False,False,False,False,True,True,none
+Form2,DATE OF BIRTH,10/12/1997,10/ 12.1297,10/12/1297,0.3,0.1,2.0,1.0,False,False,False,False,False,False,canonicalize_date_from_8_recognized_digits
+Form2,ID NUMBER,3471156125,3471156125,3471156125,0.0,0.0,0.0,0.0,True,True,True,True,True,True,none
+Form2,NAME,Mark Ward,Mark Ward I,Mark Ward I,0.2222222222222222,0.2222222222222222,0.5,0.5,False,False,False,False,True,True,none
+Form2,PHONE,622-458-7340,622-458-7340 .,622-458-7340,0.16666666666666666,0.0,1.0,0.0,False,True,False,True,False,True,canonicalize_phone_from_10_recognized_digits
+Form2,ZIP CODE,85432,85432.,85432,0.2,0.0,1.0,0.0,False,True,False,True,False,True,retain_exact_required_digits
+Form3,ADDRESS,114 N McLintock Dr,"11"" N. Melintock Dr.","11"" N. Melintock Dr.",0.2777777777777778,0.2777777777777778,1.0,1.0,False,False,False,False,False,False,none
+Form3,CITY,Mesa,Mesa-,Mesa,0.25,0.0,1.0,0.0,False,True,False,True,False,True,strip_edge_nonletters
+Form3,DATE OF BIRTH,05/14/2003,05 ( 14.1 2003 -,05 ( 14.1 2003 -,0.8,0.8,5.0,5.0,False,False,False,False,False,False,none
+Form3,ID NUMBER,1124651177,1124651177 _,1124651177,0.2,0.0,1.0,0.0,False,True,False,True,False,True,retain_exact_required_digits
+Form3,NAME,William Hardy,William Hardy .,William Hardy,0.15384615384615385,0.0,0.5,0.0,False,True,False,True,False,True,strip_edge_nonletters
+Form3,PHONE,621-222-4848,621-222-4848 .,621-222-4848,0.16666666666666666,0.0,1.0,0.0,False,True,False,True,False,True,canonicalize_phone_from_10_recognized_digits
+Form3,ZIP CODE,85433,85453.,85453,0.4,0.2,1.0,1.0,False,False,False,False,False,True,retain_exact_required_digits
+Form4,ADDRESS,725 E Rural Rd,725 E Rural Rd.,725 E Rural Rd.,0.07142857142857142,0.07142857142857142,0.25,0.25,False,False,False,False,True,True,none
+Form4,CITY,Gilbert,Gilbert -,Gilbert,0.2857142857142857,0.0,1.0,0.0,False,True,False,True,False,True,strip_edge_nonletters
+Form4,DATE OF BIRTH,10/12/1997,10/ 12/ 1997 -,10/12/1997,0.4,0.0,4.0,0.0,False,True,False,True,False,True,canonicalize_date_from_8_recognized_digits
+Form4,ID NUMBER,3471156125,3471156125,3471156125,0.0,0.0,0.0,0.0,True,True,True,True,True,True,none
+Form4,NAME,Mark Ward,Mark Ward .,Mark Ward,0.2222222222222222,0.0,0.5,0.0,False,True,False,True,False,True,strip_edge_nonletters
+Form4,PHONE,622-458-7340,622-458-7340,622-458-7340,0.0,0.0,0.0,0.0,True,True,True,True,True,True,none
+Form4,ZIP CODE,85432,85432 -,85432,0.4,0.0,1.0,0.0,False,True,False,True,False,True,retain_exact_required_digits
+Form5,ADDRESS,725 E Rural Rd,725 E Rural Rd.,725 E Rural Rd.,0.07142857142857142,0.07142857142857142,0.25,0.25,False,False,False,False,True,True,none
+Form5,CITY,Gilbert,Gilbert VI,Gilbert VI,0.42857142857142855,0.42857142857142855,1.0,1.0,False,False,False,False,True,True,none
+Form5,DATE OF BIRTH,10/12/1997,10/ 12 1 1997,10/ 12 1 1997,0.4,0.4,4.0,4.0,False,False,False,False,False,False,none
+Form5,ID NUMBER,3471156125,3471156125.,3471156125,0.1,0.0,1.0,0.0,False,True,False,True,False,True,retain_exact_required_digits
+Form5,NAME,Mark Ward,Mark Ward .,Mark Ward,0.2222222222222222,0.0,0.5,0.0,False,True,False,True,False,True,strip_edge_nonletters
+Form5,PHONE,622-458-7340,622-458-1340 .,622-458-1340,0.25,0.08333333333333333,2.0,1.0,False,False,False,False,False,True,canonicalize_phone_from_10_recognized_digits
+Form5,ZIP CODE,85432,8543230,8543230,0.4,0.4,1.0,1.0,False,False,False,False,False,False,none

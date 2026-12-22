@@ -1,0 +1,256 @@
+{
+  "Form1": {
+    "address": {
+      "raw_prediction": "1275 W University Dr.",
+      "normalized_prediction": "1275 W University Dr.",
+      "schema_valid": true,
+      "normalization_actions": []
+    },
+    "city": {
+      "raw_prediction": "Scotdale -",
+      "normalized_prediction": "Scotdale",
+      "schema_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ]
+    },
+    "date_of_birth": {
+      "raw_prediction": "12/05,2002",
+      "normalized_prediction": "12/05/2002",
+      "schema_valid": true,
+      "normalization_actions": [
+        "canonicalize_date_from_8_recognized_digits"
+      ]
+    },
+    "id_number": {
+      "raw_prediction": "731421414I.",
+      "normalized_prediction": "731421414I.",
+      "schema_valid": false,
+      "normalization_actions": []
+    },
+    "name": {
+      "raw_prediction": "John Smith",
+      "normalized_prediction": "John Smith",
+      "schema_valid": true,
+      "normalization_actions": []
+    },
+    "phone": {
+      "raw_prediction": "4. 455-273-4414",
+      "normalized_prediction": "4. 455-273-4414",
+      "schema_valid": false,
+      "normalization_actions": []
+    },
+    "zip_code": {
+      "raw_prediction": "0,000",
+      "normalized_prediction": "0,000",
+      "schema_valid": false,
+      "normalization_actions": []
+    }
+  },
+  "Form2": {
+    "address": {
+      "raw_prediction": "725 E Rural Rd. I",
+      "normalized_prediction": "725 E Rural Rd. I",
+      "schema_valid": true,
+      "normalization_actions": []
+    },
+    "city": {
+      "raw_prediction": "Gilbert VI",
+      "normalized_prediction": "Gilbert VI",
+      "schema_valid": true,
+      "normalization_actions": []
+    },
+    "date_of_birth": {
+      "raw_prediction": "10/ 12.1297",
+      "normalized_prediction": "10/12/1297",
+      "schema_valid": false,
+      "normalization_actions": [
+        "canonicalize_date_from_8_recognized_digits"
+      ]
+    },
+    "id_number": {
+      "raw_prediction": "3471156125",
+      "normalized_prediction": "3471156125",
+      "schema_valid": true,
+      "normalization_actions": []
+    },
+    "name": {
+      "raw_prediction": "Mark Ward I",
+      "normalized_prediction": "Mark Ward I",
+      "schema_valid": true,
+      "normalization_actions": []
+    },
+    "phone": {
+      "raw_prediction": "622-458-7340 .",
+      "normalized_prediction": "622-458-7340",
+      "schema_valid": true,
+      "normalization_actions": [
+        "canonicalize_phone_from_10_recognized_digits"
+      ]
+    },
+    "zip_code": {
+      "raw_prediction": "85432.",
+      "normalized_prediction": "85432",
+      "schema_valid": true,
+      "normalization_actions": [
+        "retain_exact_required_digits"
+      ]
+    }
+  },
+  "Form3": {
+    "address": {
+      "raw_prediction": "11\" N. Melintock Dr.",
+      "normalized_prediction": "11\" N. Melintock Dr.",
+      "schema_valid": false,
+      "normalization_actions": []
+    },
+    "city": {
+      "raw_prediction": "Mesa-",
+      "normalized_prediction": "Mesa",
+      "schema_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ]
+    },
+    "date_of_birth": {
+      "raw_prediction": "05 ( 14.1 2003 -",
+      "normalized_prediction": "05 ( 14.1 2003 -",
+      "schema_valid": false,
+      "normalization_actions": []
+    },
+    "id_number": {
+      "raw_prediction": "1124651177 _",
+      "normalized_prediction": "1124651177",
+      "schema_valid": true,
+      "normalization_actions": [
+        "retain_exact_required_digits"
+      ]
+    },
+    "name": {
+      "raw_prediction": "William Hardy .",
+      "normalized_prediction": "William Hardy",
+      "schema_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ]
+    },
+    "phone": {
+      "raw_prediction": "621-222-4848 .",
+      "normalized_prediction": "621-222-4848",
+      "schema_valid": true,
+      "normalization_actions": [
+        "canonicalize_phone_from_10_recognized_digits"
+      ]
+    },
+    "zip_code": {
+      "raw_prediction": "85453.",
+      "normalized_prediction": "85453",
+      "schema_valid": true,
+      "normalization_actions": [
+        "retain_exact_required_digits"
+      ]
+    }
+  },
+  "Form4": {
+    "address": {
+      "raw_prediction": "725 E Rural Rd.",
+      "normalized_prediction": "725 E Rural Rd.",
+      "schema_valid": true,
+      "normalization_actions": []
+    },
+    "city": {
+      "raw_prediction": "Gilbert -",
+      "normalized_prediction": "Gilbert",
+      "schema_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ]
+    },
+    "date_of_birth": {
+      "raw_prediction": "10/ 12/ 1997 -",
+      "normalized_prediction": "10/12/1997",
+      "schema_valid": true,
+      "normalization_actions": [
+        "canonicalize_date_from_8_recognized_digits"
+      ]
+    },
+    "id_number": {
+      "raw_prediction": "3471156125",
+      "normalized_prediction": "3471156125",
+      "schema_valid": true,
+      "normalization_actions": []
+    },
+    "name": {
+      "raw_prediction": "Mark Ward .",
+      "normalized_prediction": "Mark Ward",
+      "schema_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ]
+    },
+    "phone": {
+      "raw_prediction": "622-458-7340",
+      "normalized_prediction": "622-458-7340",
+      "schema_valid": true,
+      "normalization_actions": []
+    },
+    "zip_code": {
+      "raw_prediction": "85432 -",
+      "normalized_prediction": "85432",
+      "schema_valid": true,
+      "normalization_actions": [
+        "retain_exact_required_digits"
+      ]
+    }
+  },
+  "Form5": {
+    "address": {
+      "raw_prediction": "725 E Rural Rd.",
+      "normalized_prediction": "725 E Rural Rd.",
+      "schema_valid": true,
+      "normalization_actions": []
+    },
+    "city": {
+      "raw_prediction": "Gilbert VI",
+      "normalized_prediction": "Gilbert VI",
+      "schema_valid": true,
+      "normalization_actions": []
+    },
+    "date_of_birth": {
+      "raw_prediction": "10/ 12 1 1997",
+      "normalized_prediction": "10/ 12 1 1997",
+      "schema_valid": false,
+      "normalization_actions": []
+    },
+    "id_number": {
+      "raw_prediction": "3471156125.",
+      "normalized_prediction": "3471156125",
+      "schema_valid": true,
+      "normalization_actions": [
+        "retain_exact_required_digits"
+      ]
+    },
+    "name": {
+      "raw_prediction": "Mark Ward .",
+      "normalized_prediction": "Mark Ward",
+      "schema_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ]
+    },
+    "phone": {
+      "raw_prediction": "622-458-1340 .",
+      "normalized_prediction": "622-458-1340",
+      "schema_valid": true,
+      "normalization_actions": [
+        "canonicalize_phone_from_10_recognized_digits"
+      ]
+    },
+    "zip_code": {
+      "raw_prediction": "8543230",
+      "normalized_prediction": "8543230",
+      "schema_valid": false,
+      "normalization_actions": []
+    }
+  }
+}

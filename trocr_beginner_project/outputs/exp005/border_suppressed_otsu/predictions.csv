@@ -1,0 +1,36 @@
+form_id,field_name,ground_truth,prediction,condition
+Form1,ADDRESS,1275 W University Dr,1275 W University Dr.,border_suppressed_otsu
+Form1,CITY,Scotsdale,Scotdale -,border_suppressed_otsu
+Form1,DATE OF BIRTH,12/05/2002,"12/05,2002",border_suppressed_otsu
+Form1,ID NUMBER,7314214141,731421414I.,border_suppressed_otsu
+Form1,NAME,John Smith,John Smith,border_suppressed_otsu
+Form1,PHONE,455-273-4414,4. 455-273-4414,border_suppressed_otsu
+Form1,ZIP CODE,85122,"0,000",border_suppressed_otsu
+Form2,ADDRESS,725 E Rural Rd,725 E Rural Rd. I,border_suppressed_otsu
+Form2,CITY,Gilbert,Gilbert VI,border_suppressed_otsu
+Form2,DATE OF BIRTH,10/12/1997,10/ 12.1297,border_suppressed_otsu
+Form2,ID NUMBER,3471156125,3471156125,border_suppressed_otsu
+Form2,NAME,Mark Ward,Mark Ward I,border_suppressed_otsu
+Form2,PHONE,622-458-7340,622-458-7340 .,border_suppressed_otsu
+Form2,ZIP CODE,85432,85432.,border_suppressed_otsu
+Form3,ADDRESS,114 N McLintock Dr,"11"" N. Melintock Dr.",border_suppressed_otsu
+Form3,CITY,Mesa,Mesa-,border_suppressed_otsu
+Form3,DATE OF BIRTH,05/14/2003,05 ( 14.1 2003 -,border_suppressed_otsu
+Form3,ID NUMBER,1124651177,1124651177 _,border_suppressed_otsu
+Form3,NAME,William Hardy,William Hardy .,border_suppressed_otsu
+Form3,PHONE,621-222-4848,621-222-4848 .,border_suppressed_otsu
+Form3,ZIP CODE,85433,85453.,border_suppressed_otsu
+Form4,ADDRESS,725 E Rural Rd,725 E Rural Rd.,border_suppressed_otsu
+Form4,CITY,Gilbert,Gilbert -,border_suppressed_otsu
+Form4,DATE OF BIRTH,10/12/1997,10/ 12/ 1997 -,border_suppressed_otsu
+Form4,ID NUMBER,3471156125,3471156125,border_suppressed_otsu
+Form4,NAME,Mark Ward,Mark Ward .,border_suppressed_otsu
+Form4,PHONE,622-458-7340,622-458-7340,border_suppressed_otsu
+Form4,ZIP CODE,85432,85432 -,border_suppressed_otsu
+Form5,ADDRESS,725 E Rural Rd,725 E Rural Rd.,border_suppressed_otsu
+Form5,CITY,Gilbert,Gilbert VI,border_suppressed_otsu
+Form5,DATE OF BIRTH,10/12/1997,10/ 12 1 1997,border_suppressed_otsu
+Form5,ID NUMBER,3471156125,3471156125.,border_suppressed_otsu
+Form5,NAME,Mark Ward,Mark Ward .,border_suppressed_otsu
+Form5,PHONE,622-458-7340,622-458-1340 .,border_suppressed_otsu
+Form5,ZIP CODE,85432,8543230,border_suppressed_otsu

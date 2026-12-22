@@ -1,0 +1,36 @@
+form_id,field_name,ground_truth,prediction,condition,field_aware_prediction,actions,raw_format_valid,normalized_schema_valid,changed
+Form1,ADDRESS,1275 W University Dr,1275 W University Dr.,border_suppressed_otsu,1275 W University Dr.,none,True,True,False
+Form1,CITY,Scotsdale,Scotdale -,border_suppressed_otsu,Scotdale,strip_edge_nonletters,False,True,True
+Form1,DATE OF BIRTH,12/05/2002,"12/05,2002",border_suppressed_otsu,12/05/2002,canonicalize_date_from_8_recognized_digits,False,True,True
+Form1,ID NUMBER,7314214141,731421414I.,border_suppressed_otsu,731421414I.,none,False,False,False
+Form1,NAME,John Smith,John Smith,border_suppressed_otsu,John Smith,none,True,True,False
+Form1,PHONE,455-273-4414,4. 455-273-4414,border_suppressed_otsu,4. 455-273-4414,none,False,False,False
+Form1,ZIP CODE,85122,"0,000",border_suppressed_otsu,"0,000",none,False,False,False
+Form2,ADDRESS,725 E Rural Rd,725 E Rural Rd. I,border_suppressed_otsu,725 E Rural Rd. I,none,True,True,False
+Form2,CITY,Gilbert,Gilbert VI,border_suppressed_otsu,Gilbert VI,none,True,True,False
+Form2,DATE OF BIRTH,10/12/1997,10/ 12.1297,border_suppressed_otsu,10/12/1297,canonicalize_date_from_8_recognized_digits,False,False,True
+Form2,ID NUMBER,3471156125,3471156125,border_suppressed_otsu,3471156125,none,True,True,False
+Form2,NAME,Mark Ward,Mark Ward I,border_suppressed_otsu,Mark Ward I,none,True,True,False
+Form2,PHONE,622-458-7340,622-458-7340 .,border_suppressed_otsu,622-458-7340,canonicalize_phone_from_10_recognized_digits,False,True,True
+Form2,ZIP CODE,85432,85432.,border_suppressed_otsu,85432,retain_exact_required_digits,False,True,True
+Form3,ADDRESS,114 N McLintock Dr,"11"" N. Melintock Dr.",border_suppressed_otsu,"11"" N. Melintock Dr.",none,False,False,False
+Form3,CITY,Mesa,Mesa-,border_suppressed_otsu,Mesa,strip_edge_nonletters,False,True,True
+Form3,DATE OF BIRTH,05/14/2003,05 ( 14.1 2003 -,border_suppressed_otsu,05 ( 14.1 2003 -,none,False,False,False
+Form3,ID NUMBER,1124651177,1124651177 _,border_suppressed_otsu,1124651177,retain_exact_required_digits,False,True,True
+Form3,NAME,William Hardy,William Hardy .,border_suppressed_otsu,William Hardy,strip_edge_nonletters,False,True,True
+Form3,PHONE,621-222-4848,621-222-4848 .,border_suppressed_otsu,621-222-4848,canonicalize_phone_from_10_recognized_digits,False,True,True
+Form3,ZIP CODE,85433,85453.,border_suppressed_otsu,85453,retain_exact_required_digits,False,True,True
+Form4,ADDRESS,725 E Rural Rd,725 E Rural Rd.,border_suppressed_otsu,725 E Rural Rd.,none,True,True,False
+Form4,CITY,Gilbert,Gilbert -,border_suppressed_otsu,Gilbert,strip_edge_nonletters,False,True,True
+Form4,DATE OF BIRTH,10/12/1997,10/ 12/ 1997 -,border_suppressed_otsu,10/12/1997,canonicalize_date_from_8_recognized_digits,False,True,True
+Form4,ID NUMBER,3471156125,3471156125,border_suppressed_otsu,3471156125,none,True,True,False
+Form4,NAME,Mark Ward,Mark Ward .,border_suppressed_otsu,Mark Ward,strip_edge_nonletters,False,True,True
+Form4,PHONE,622-458-7340,622-458-7340,border_suppressed_otsu,622-458-7340,none,True,True,False
+Form4,ZIP CODE,85432,85432 -,border_suppressed_otsu,85432,retain_exact_required_digits,False,True,True
+Form5,ADDRESS,725 E Rural Rd,725 E Rural Rd.,border_suppressed_otsu,725 E Rural Rd.,none,True,True,False
+Form5,CITY,Gilbert,Gilbert VI,border_suppressed_otsu,Gilbert VI,none,True,True,False
+Form5,DATE OF BIRTH,10/12/1997,10/ 12 1 1997,border_suppressed_otsu,10/ 12 1 1997,none,False,False,False
+Form5,ID NUMBER,3471156125,3471156125.,border_suppressed_otsu,3471156125,retain_exact_required_digits,False,True,True
+Form5,NAME,Mark Ward,Mark Ward .,border_suppressed_otsu,Mark Ward,strip_edge_nonletters,False,True,True
+Form5,PHONE,622-458-7340,622-458-1340 .,border_suppressed_otsu,622-458-1340,canonicalize_phone_from_10_recognized_digits,False,True,True
+Form5,ZIP CODE,85432,8543230,border_suppressed_otsu,8543230,none,False,False,False

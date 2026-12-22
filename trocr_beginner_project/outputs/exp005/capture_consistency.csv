@@ -1,0 +1,15 @@
+condition,field_name,pred_form2,pred_form4,pred_form5,all_three_predictions_identical
+original,ADDRESS,725 E Rural Rd.,725 Edward I,725 E Rural Rd.,False
+original,CITY,Gilbert VI,gilbert II,Gilbert II,False
+original,DATE OF BIRTH,10/12.000507,10/12.1997,"10,12.1297",False
+original,ID NUMBER,3471156125 ),3471156125 ),3471156125,False
+original,NAME,Mark Ward I,Mark Ward I,Mark Ward I,True
+original,PHONE,622-458-1340 ),622-58-1340 ),622-458-1340 ),False
+original,ZIP CODE,65432.,85482.,85432.,False
+otsu,ADDRESS,725 E. Rural Rd. ),725 E. Rural Rd. ),.725. E Rural Rd. ),False
+otsu,CITY,Gilbert VI,Gilbert -,Gilbert -,False
+otsu,DATE OF BIRTH,10/ 12 1 1997- ),10/12.1297-,10/ 12. 1.1997,False
+otsu,ID NUMBER,3471156125 .,3471156125 .,3471156125.,False
+otsu,NAME,Mark Ward I,Mark Ward ),Mark Ward I,False
+otsu,PHONE,622-458-7340 . ),622-458-7340 ),622-458-1340 .,False
+otsu,ZIP CODE,85 432.,85 432.,85 432.,True

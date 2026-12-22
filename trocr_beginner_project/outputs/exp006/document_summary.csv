@@ -1,0 +1,6 @@
+form_id,raw_exact_fields,field_aware_exact_fields,total_fields,raw_avg_cer,field_aware_avg_cer,raw_document_exact,field_aware_document_exact
+Form1,1,2,7,0.2761904761904762,0.23015873015873017,False,False
+Form2,1,3,7,0.21882086167800452,0.13786848072562358,False,False
+Form3,0,4,7,0.3211843711843712,0.18253968253968256,False,False
+Form4,2,6,7,0.19705215419501135,0.01020408163265306,False,False
+Form5,0,2,7,0.26746031746031745,0.1976190476190476,False,False
