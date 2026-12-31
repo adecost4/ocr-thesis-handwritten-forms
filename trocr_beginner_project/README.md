@@ -388,13 +388,64 @@ notebooks/07_exp006_field_aware_validation.ipynb
 
 ---
 
-# Final Evaluation — In Progress
+# Final Evaluation — COMPLETE
 
-The pipeline is frozen before evaluating a new dataset. The target is approximately **20 new handwritten forms × 7 fields = 140 unseen field cases**, preferably from multiple writers.
+The pipeline was frozen before evaluating a new dataset containing **22 forms from 22 previously unseen writers × 7 fields = 154 field cases**. No pipeline parameters or field-aware rules were changed based on the final predictions.
 
-The final evaluation will compare the frozen EXP005-C baseline with EXP006-A using CER, WER, Exact Field Match, Document Exact Match, paired transitions, per-field results, format-validation diagnostics, and final error analysis.
+## Alignment / Recovery
 
-No pipeline parameters or field-aware rules will be changed after inspecting the new evaluation predictions.
+```text
+Forms aligned:        22 / 22 (100%)
+Field crops recovered:154 / 154 (100%)
+```
+
+## Final EXP005-C vs EXP006-A
+
+| Metric | EXP005-C | EXP006-A |
+|---|---:|---:|
+| Average CER | 51.55% | **32.35%** |
+| Average WER | 170.24% | **96.75%** |
+| Exact Fields | 8 / 154 | **57 / 154** |
+| Exact Field Match | 5.19% | **37.01%** |
+| Format-valid | 27 / 154 | **102 / 154** |
+| Exact Documents | 0 / 22 | 0 / 22 |
+
+Paired final analysis:
+
+```text
+CER Improved:      82
+CER Unchanged:     71
+CER Worsened:       1
+
+Recovered Exact:   49
+Lost Exact:          0
+Net Exact Gain:    +49
+
+McNemar exact p: ≈ 3.55 × 10^-15
+```
+
+## Residual Error Analysis
+
+All **97 remaining non-exact fields** were manually classified:
+
+| Category | Count | % |
+|---|---:|---:|
+| Substitution | 40 | 41.24% |
+| Insertion / Noise | 29 | 29.90% |
+| Numeric Confusion | 12 | 12.37% |
+| Capitalization | 7 | 7.22% |
+| Deletion | 4 | 4.12% |
+| Spacing | 3 | 3.09% |
+| Normalization Limitation | 1 | 1.03% |
+| Schema Variation | 1 | 1.03% |
+
+**83.5%** of residual failures were dominated by substitution, insertion/noise, or numeric confusion. No residual case was primarily classified as crop/alignment failure.
+
+Detailed final interpretation is recorded in:
+
+```text
+experiments/FINAL_RESULTS.md
+```
 
 ---
 
@@ -415,11 +466,26 @@ outputs/
 │   ├── full_validation/
 │   └── held_out_test/
 │
-└── exp004/
-    ├── aligned/
-    ├── fields/
-    ├── figures/
-    └── real_phone/
+├── exp004/
+│   ├── aligned/
+│   ├── fields/
+│   ├── figures/
+│   └── real_phone/
+│
+└── final_evaluation/
+    ├── exp005c_predictions.csv
+    ├── exp006a_predictions.csv
+    ├── final_field_metrics.csv
+    ├── final_summary.csv
+    ├── paired_analysis.csv
+    ├── per_field_summary.csv
+    ├── document_summary.csv
+    ├── field_recovery_status.csv
+    ├── structured_outputs.json
+    ├── FINAL_EVALUATION_RESULTS.json
+    ├── final_error_taxonomy.csv
+    ├── error_category_summary.csv
+    └── error_category_by_field.csv
 ```
 
 EXP002 output files include:
@@ -493,16 +559,24 @@ results = analyzed research findings
 - [x] Final EXP006-A conclusion
 - [x] Final pipeline frozen
 
+### Final Evaluation / Research Freeze — Complete
+
+- [x] 22 unseen writers / forms collected
+- [x] 154 field cases with frozen ground truth
+- [x] Frozen pipeline executed without retuning
+- [x] 22/22 alignment success
+- [x] 154/154 field recovery
+- [x] Final paired / statistical analysis
+- [x] Per-field and document-level evaluation
+- [x] Manual taxonomy of 97 residual failures
+- [x] Final research results frozen
+- [x] `FINAL_RESULTS.md`
+
 ### Current / Next
 
-- [ ] Collect ~20 unseen handwritten forms
-- [ ] Freeze evaluation ground truth
-- [ ] Run frozen pipeline without retuning
-- [ ] Final paired / statistical analysis
-- [ ] Per-field and document-level evaluation
-- [ ] Final error / robustness analysis
-- [ ] Freeze final research results
-- [ ] Thesis and publication writing
+- [ ] Thesis writing and advisor review
+- [ ] Publication manuscript preparation
+- [ ] Demo / defense preparation
 
 ---
 
@@ -525,9 +599,13 @@ EXP006-A — Field-Aware Processing              ✓
         ↓
 Final Pipeline Freeze                          ✓
         ↓
-Expanded Unseen Evaluation                     IN PROGRESS
+Expanded Unseen Evaluation (22 / 154)          ✓
         ↓
-Final Results / Thesis / Publication           NEXT
+Final Statistical + Error Analysis             ✓
+        ↓
+Research Freeze                                ✓
+        ↓
+Thesis / Publication                           CURRENT
 ```
 
-EXP004–EXP006 establish the development-stage end-to-end pipeline. The current priority is no longer adding new components; it is evaluating the frozen method on unseen handwriting and determining whether the field-aware improvement generalizes beyond the development cases.
+EXP004–EXP006 established the development-stage end-to-end pipeline. The frozen final evaluation on 22 unseen writers confirmed that the field-aware improvement generalized beyond the development cases. The major experimental research is now complete; the current priority is thesis writing, advisor review, publication preparation, and defense preparation.

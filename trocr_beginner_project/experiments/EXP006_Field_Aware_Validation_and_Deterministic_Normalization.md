@@ -944,33 +944,22 @@ Structured Information
 
 # Limitations
 
-EXP006-A has several important limitations.
+The final EXP006-A evidence has several important limitations.
 
-1. The experiment contains only 35 field cases.
-
-2. Only five phone captures are evaluated.
-
-3. Only three unique handwritten form instances are represented.
-
-4. Only one structured-form template is used.
-
-5. Several rules are specific to the current template's field definitions.
-
-6. Exact lengths such as five-digit ZIP and fixed-length ID fields may not generalize to every form or country.
-
-7. Alphabetic format validation cannot establish semantic correctness.
-
-8. Format-valid predictions may still contain recognition errors.
-
-9. No model confidence or alternative decoder candidates are used.
-
-10. No external dictionary or semantic database is used.
-
-11. No TrOCR fine-tuning is performed.
-
-12. Document Exact Match remains 0%.
-
-13. Results should be interpreted as an initial controlled feasibility study rather than population-level performance.
+1. Only one structured-form template was evaluated.
+2. The final evaluation contains 22 writers and 154 field cases, which remains modest compared with large HTR benchmarks.
+3. Several field rules are specific to the current template's schema.
+4. Exact lengths such as five-digit ZIP and fixed-length numeric IDs do not generalize to all forms or countries.
+5. Some collected evaluation values intentionally fall outside the frozen schema assumptions.
+6. Alphabetic format validation cannot establish semantic correctness.
+7. Format-valid predictions may still contain genuine recognition errors.
+8. No model confidence or alternative decoder candidates are used.
+9. No external dictionary or semantic database is used.
+10. No TrOCR fine-tuning is performed.
+11. No alternative HTR architecture was experimentally compared in the final pipeline.
+12. Document Exact Match remains 0/22.
+13. The method assumes a known fixed template and predefined field locations.
+14. Broader multi-template and population-level generalization remains future work.
 
 ---
 
@@ -1064,9 +1053,9 @@ This second category is especially important because validation alone cannot det
 
 ---
 
-# EXP006-B Research Question
+# Future Work — Field-Aware Candidate Selection
 
-The next candidate experiment is:
+A natural future research question is:
 
 > **Can field-aware candidate selection recover recognition errors that satisfy the field format but contain incorrect characters, without introducing regressions?**
 
@@ -1100,6 +1089,108 @@ Any EXP006-B method must continue to prohibit:
 
 ---
 
+
+# Final Unseen Evaluation of EXP006-A
+
+The 35-field results above are development results because EXP006-A was designed while inspecting those cases. After the rules and full pipeline were frozen, EXP006-A was evaluated again on a newly collected dataset.
+
+## Final Evaluation Dataset
+
+```text
+22 previously unseen writers
+22 forms
+7 fields per form
+154 field cases
+```
+
+The frozen alignment pipeline succeeded on **22/22 forms**, and the fixed ROIs recovered **154/154 field regions**. No final-evaluation prediction was used to retune the alignment, preprocessing, TrOCR configuration, or EXP006-A rules.
+
+## Final Baseline vs Field-Aware Results
+
+| Metric | Frozen EXP005-C | Frozen EXP006-A |
+|---|---:|---:|
+| Average CER | 51.55% | **32.35%** |
+| Average WER | 170.24% | **96.75%** |
+| Exact Fields | 8 / 154 | **57 / 154** |
+| Exact Field Match | 5.19% | **37.01%** |
+| Format-valid Fields | 27 / 154 | **102 / 154** |
+| Exact Documents | 0 / 22 | 0 / 22 |
+
+This corresponds to approximately a **37.2% relative reduction in CER** and a **31.82 percentage-point increase in Exact Field Match**.
+
+## Final Paired Analysis
+
+```text
+CER Improved:      82
+CER Unchanged:     71
+CER Worsened:       1
+
+Recovered Exact:   49
+Lost Exact:          0
+Net Exact Gain:    +49
+```
+
+McNemar's exact test for paired Exact Match transitions produced:
+
+```text
+p ≈ 3.55 × 10^-15
+```
+
+The final unseen evaluation therefore confirms the direction observed during development: deterministic field-aware processing substantially improves field-level structured HTR while preserving previously exact predictions.
+
+Absolute recognition performance was lower on the larger unseen-writer dataset than on the 35-field development set, but the paired improvement remained large and statistically significant.
+
+## Final Residual Error Analysis
+
+After EXP006-A, **57/154 fields were exact**, leaving **97 residual non-exact fields**. All 97 were manually classified.
+
+| Error Category | Count | Percentage |
+|---|---:|---:|
+| SUBSTITUTION | 40 | 41.24% |
+| INSERTION_NOISE | 29 | 29.90% |
+| NUMERIC_CONFUSION | 12 | 12.37% |
+| CAPITALIZATION | 7 | 7.22% |
+| DELETION | 4 | 4.12% |
+| SPACING | 3 | 3.09% |
+| NORMALIZATION_LIMITATION | 1 | 1.03% |
+| SCHEMA_VARIATION | 1 | 1.03% |
+
+The three dominant categories—substitution, insertion/noise, and numeric confusion—accounted for **81/97 residual errors (83.5%)**. No residual error was primarily classified as crop/alignment failure.
+
+This changes the interpretation of the remaining problem: after robust template alignment and deterministic field-aware cleanup, the dominant bottleneck is the underlying handwriting recognition itself, particularly genuine character and numeric recognition errors.
+
+## Final Generalization Finding
+
+Development:
+
+```text
+35 fields
+Exact Field Match: 11.43% → 48.57%
+CER:               25.61% → 15.17%
+Recovered Exact:   +13
+Lost Exact:          0
+```
+
+Unseen final evaluation:
+
+```text
+154 fields / 22 writers
+Exact Field Match: 5.19% → 37.01%
+CER:               51.55% → 32.35%
+Recovered Exact:   +49
+Lost Exact:          0
+```
+
+The absolute metrics became more difficult on unseen writers, but the contribution generalized: field-aware processing continued to produce a substantial improvement without sacrificing any previously exact fields.
+
+Detailed final results are documented in:
+
+```text
+experiments/FINAL_RESULTS.md
+```
+
+---
+
 # Publication Relevance
 
 EXP004–EXP006 now provide a possible focused publication story:
@@ -1124,7 +1215,7 @@ A potential central finding is:
 
 > Combining template-derived geometric structure and field semantics with general pretrained handwriting recognition can substantially improve structured-field extraction without fine-tuning the underlying HTR model.
 
-The current dataset is still too small for a strong publication claim, so future work should expand the evaluation before presenting the result as broadly generalizable.
+The contribution has now been evaluated on 22 unseen writers / 154 field cases after the pipeline freeze. This provides substantially stronger evidence than the original development experiment, while claims should still remain scoped to the evaluated fixed-template setting and modest dataset size.
 
 ---
 
@@ -1145,7 +1236,10 @@ Limitations documented                   ✓
 Contribution framing                     ✓
 EXP006-B question identified             ✓
 
-EXP006-A                                 COMPLETE
+EXP006-A development                       COMPLETE
+Final unseen evaluation                   COMPLETE
+Residual error analysis                   COMPLETE
+Major experimental research               FROZEN
 ```
 
 ---
@@ -1190,6 +1284,6 @@ It is:
 
 > **how to use field information and recognition evidence to distinguish between multiple plausible structured values when the OCR prediction itself contains a genuine character-recognition error.**
 
-This motivates EXP006-B while establishing EXP006-A as the first direct experimental evidence for the thesis's field-aware recognition contribution.
+The expanded unseen evaluation confirms EXP006-A as the completed field-aware contribution of this thesis. More advanced candidate selection, model fine-tuning, alternative HTR architectures, and multi-template evaluation are retained as future work unless additional experiments are explicitly requested by the advisor.
 
-**EXP006-A is complete.**
+**EXP006-A and its frozen final evaluation are complete.**

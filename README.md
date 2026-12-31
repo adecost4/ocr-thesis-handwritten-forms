@@ -6,8 +6,8 @@ This repository contains my Master's thesis research on **Handwritten Text Recog
 
 The research investigates whether structural information available in fixed-template forms—such as field location, field type, expected content, and document layout—can improve handwritten text recognition compared with general-purpose HTR approaches.
 
-> 🚧 **Active Research — 2026–2027**  
-> The research methodology, experiments, and hypotheses are evolving as the thesis progresses.
+> **Experimental Research Complete — December 2026**  
+> The main experimental pipeline has been frozen and evaluated on 22 previously unseen writers (154 field cases). Current work focuses on thesis writing, advisor review, and publication preparation.
 
 ---
 
@@ -56,7 +56,7 @@ Scanned / Photographed Form
       Structured Output
 ```
 
-The research has now established the **handwriting-recognition, preprocessing, template-alignment, and fixed-field localization components**. The next stage reconnects these components through structured field recognition and output generation.
+The research has established and evaluated an end-to-end **template-aware structured-form HTR pipeline**, including preprocessing, template alignment, fixed-field localization, TrOCR recognition, deterministic field-aware normalization, format validation, and structured output.
 
 ---
 
@@ -83,12 +83,16 @@ EXP006-A — Field-Aware Validation / Normalization   ✓
         ↓
 Final Pipeline Freeze                               ✓
         ↓
-Expanded Unseen Evaluation (target: 20 forms)       IN PROGRESS
+Expanded Unseen Evaluation (22 writers / 154 fields) ✓
         ↓
-Final Results + Thesis / Publication Writing        NEXT
+Residual Error Analysis + Statistical Analysis       ✓
+        ↓
+Major Experimental Research Freeze                    ✓
+        ↓
+Thesis / Publication Writing                          CURRENT
 ```
 
-The original five phone captures are treated as development/feasibility data. The final evaluation will use new handwritten forms collected after the method freeze.
+The original five phone captures are treated as development/feasibility data. The final evaluation used 22 new handwritten forms from 22 writers collected after the method freeze.
 
 ---
 
@@ -328,6 +332,61 @@ trocr_beginner_project/experiments/FINAL_PIPELINE_CONFIG.md
 
 ---
 
+# Final Unseen Evaluation
+
+**Status: COMPLETE**
+
+After EXP006-A and the final pipeline configuration were frozen, the method was evaluated on a new dataset containing **22 previously unseen writers, 22 forms, and 154 field cases**. No recognition parameters, field coordinates, preprocessing settings, or field-aware rules were changed based on these evaluation predictions.
+
+## Alignment and Field Recovery
+
+| Metric | Result |
+|---|---:|
+| Forms | 22 |
+| Successful Homographies | **22 / 22 (100%)** |
+| Expected Field Crops | 154 |
+| Recovered Field Crops | **154 / 154 (100%)** |
+
+## Frozen EXP005-C vs EXP006-A
+
+| Metric | EXP005-C | EXP006-A |
+|---|---:|---:|
+| Average CER | 51.55% | **32.35%** |
+| Average WER | 170.24% | **96.75%** |
+| Exact Fields | 8 / 154 | **57 / 154** |
+| Exact Field Match | 5.19% | **37.01%** |
+| Format-valid Fields | 27 / 154 | **102 / 154** |
+| Exact Documents | 0 / 22 | 0 / 22 |
+
+Paired analysis produced **49 recovered exact fields, 0 lost exact fields, 82 CER improvements, 71 unchanged cases, and only 1 CER regression**. McNemar's exact test for Exact Field Match produced **p ≈ 3.55 × 10^-15**.
+
+The final evaluation therefore confirmed that the field-aware improvement generalized beyond the 35-field development set, although absolute recognition performance was lower on the larger unseen-writer dataset.
+
+## Residual Error Analysis
+
+After EXP006-A, 57/154 fields were exact, leaving **97 residual non-exact fields**. All 97 were manually classified.
+
+| Error Category | Count | Percentage |
+|---|---:|---:|
+| Substitution | 40 | 41.24% |
+| Insertion / Noise | 29 | 29.90% |
+| Numeric Confusion | 12 | 12.37% |
+| Capitalization | 7 | 7.22% |
+| Deletion | 4 | 4.12% |
+| Spacing | 3 | 3.09% |
+| Normalization Limitation | 1 | 1.03% |
+| Schema Variation | 1 | 1.03% |
+
+**81/97 (83.5%)** of residual errors were dominated by substitution, insertion/noise, or numeric confusion. No residual failure was primarily attributed to crop/alignment failure. This indicates that the remaining bottleneck is primarily HTR recognition rather than geometric localization or simple formatting.
+
+Detailed final results:
+
+```text
+trocr_beginner_project/experiments/FINAL_RESULTS.md
+```
+
+---
+
 # Literature Review
 
 ## Paper 01 — TrOCR
@@ -536,12 +595,11 @@ Exact Match is especially important for structured forms because a prediction ca
 
 ## Current / Next
 
-- Expanded unseen structured-form evaluation (target: ~20 forms / 140 fields)
-- Multiple-writer handwriting variation
-- Frozen EXP005-C vs EXP006-A comparison
-- Paired, per-field, document-level, and error analysis
-- Final thesis results and contribution freeze
-- Thesis and publication writing
+- Thesis drafting and advisor review
+- Publication manuscript preparation
+- Defense preparation and final revisions
+
+The major experimental research, expanded unseen evaluation, statistical analysis, and residual-error analysis are complete.
 
 Potential future work includes TrOCR fine-tuning, CRNN/HTR-VT comparisons, LayoutLM-style models, additional OCR architectures, and broader noise/robustness studies.
 
@@ -563,20 +621,22 @@ Potential future work includes TrOCR fine-tuning, CRNN/HTR-VT comparisons, Layou
 - [x] Structured JSON output
 - [x] Final pipeline configuration frozen
 
+## Final Evaluation Completed
+
+- [x] Collected 22 unseen handwritten forms from 22 writers
+- [x] Froze evaluation ground truth before final metrics
+- [x] Ran frozen pipeline without retuning
+- [x] 22/22 forms aligned successfully
+- [x] 154/154 field regions recovered
+- [x] Final EXP005-C vs EXP006-A comparison
+- [x] Paired and statistical analysis
+- [x] Per-field and document-level evaluation
+- [x] Manual taxonomy of all 97 residual errors
+- [x] `FINAL_RESULTS.md`
+- [x] Major experimental research frozen
+
 ## Currently Working On
 
-- [ ] Collect ~20 new handwritten evaluation forms
-- [ ] Include multiple writers / natural handwriting variation
-- [ ] Freeze evaluation ground truth before inference
-- [ ] Run the frozen pipeline on unseen forms
-
-## Upcoming
-
-- [ ] Final EXP005-C vs EXP006-A evaluation
-- [ ] Paired and statistical analysis
-- [ ] Per-field / document-level evaluation
-- [ ] Final failure and robustness analysis
-- [ ] `FINAL_RESULTS.md`
 - [ ] Thesis writing and advisor review
 - [ ] Publication manuscript preparation
 - [ ] Demo and defense preparation
@@ -650,18 +710,22 @@ EXP006-A — Field-Aware Processing                 ✓
         ↓
 Final Pipeline Freeze                             ✓
         ↓
-Expanded Unseen Evaluation                        IN PROGRESS
+Expanded Unseen Evaluation (22 writers / 154 fields) ✓
+        ↓
+Final Statistical + Residual Error Analysis         ✓
+        ↓
+Major Experimental Research Freeze                  ✓
 ```
 
 ---
 
 # Current Thesis Contribution Direction
 
-The development experiments now support a focused research question:
+The completed development and unseen-evaluation experiments support the focused research question:
 
 > **Can template-derived geometric structure and predefined field identity/format information improve structured handwritten-form recognition beyond general pretrained HTR without retraining the underlying recognition model?**
 
-The current development evidence is:
+The development evidence was:
 
 ```text
 EXP004
@@ -678,7 +742,7 @@ Recovered Exact = +13
 Lost Exact = 0
 ```
 
-The method is now frozen. The strength of the final thesis claim will be determined by evaluation on newly collected unseen forms rather than by further tuning on the development cases.
+The frozen method was subsequently evaluated on 22 unseen writers / 154 field cases. Final Exact Field Match improved from **5.19% to 37.01%**, CER decreased from **51.55% to 32.35%**, 49 exact fields were recovered with 0 lost, and McNemar's exact test produced **p ≈ 3.55 × 10^-15**. These results provide the final experimental evidence for the thesis claim.
 
 ---
 
@@ -686,23 +750,23 @@ The method is now frozen. The strength of the final thesis claim will be determi
 
 **December 2026 — Winter Break**
 
-> Finalize the research evidence early by evaluating the frozen structured-form pipeline on a larger unseen, multiple-writer dataset before shifting the primary focus to thesis and publication writing.
+> The expanded unseen evaluation and residual-error analysis are complete. The primary focus now shifts to thesis writing, advisor review, publication preparation, and defense preparation.
 
 ```text
 EXP002–EXP006-A Development Experiments          ✓
 Final Pipeline Configuration                     ✓ FROZEN
         ↓
-Collect ~20 New Handwritten Forms                ← CURRENT
+22 New Handwritten Forms / Writers                ✓
         ↓
-Freeze Evaluation Ground Truth
+Frozen Ground Truth + Frozen Pipeline              ✓
         ↓
-Run Frozen Pipeline Once
+Final Evaluation (154 Fields)                      ✓
         ↓
-Final Paired / Per-Field / Error Analysis
+Paired / Statistical / Residual Error Analysis     ✓
         ↓
-Research Freeze
+Research Freeze                                    ✓
         ↓
-Thesis + Publication
+Thesis + Publication                               ← CURRENT
 ```
 
 ---
@@ -763,4 +827,4 @@ Local IAM manifests can be regenerated using the provided preparation scripts.
 
 This repository contains ongoing academic research as part of a Master's thesis.
 
-Development-set results are preliminary until the frozen pipeline is evaluated on the expanded unseen dataset. Final thesis conclusions will be based on that evaluation.
+The major experimental phase is complete. Final thesis conclusions are based on the frozen evaluation of 22 unseen writers / 154 field cases; broader generalization beyond the evaluated fixed-template setting remains future work.

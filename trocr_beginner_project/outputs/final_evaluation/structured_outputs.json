@@ -1,0 +1,1290 @@
+{
+  "Eval01": {
+    "address": {
+      "raw_prediction": "414. E. Apache Blvd .",
+      "normalized_prediction": "414. E. Apache Blvd .",
+      "format_valid": true,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "city": {
+      "raw_prediction": "Tempe 0 0",
+      "normalized_prediction": "Tempe",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "date_of_birth": {
+      "raw_prediction": "1941, 2000 01",
+      "normalized_prediction": "1941, 2000 01",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "id_number": {
+      "raw_prediction": "1743001319. I",
+      "normalized_prediction": "1743001319",
+      "format_valid": true,
+      "normalization_actions": [
+        "retain_exact_required_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "name": {
+      "raw_prediction": "Clayton Rumao . )",
+      "normalized_prediction": "Clayton Rumao",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "phone": {
+      "raw_prediction": "611- 075-1343 .",
+      "normalized_prediction": "611-075-1343",
+      "format_valid": true,
+      "normalization_actions": [
+        "canonicalize_phone_from_10_recognized_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "zip_code": {
+      "raw_prediction": "05288 0.",
+      "normalized_prediction": "05288 0.",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    }
+  },
+  "Eval02": {
+    "address": {
+      "raw_prediction": "113 E university Dr.",
+      "normalized_prediction": "113 E university Dr.",
+      "format_valid": true,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "city": {
+      "raw_prediction": "Tempe 0 0",
+      "normalized_prediction": "Tempe",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "date_of_birth": {
+      "raw_prediction": "3/ 27/1999",
+      "normalized_prediction": "3/ 27/1999",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "id_number": {
+      "raw_prediction": "2118579973.",
+      "normalized_prediction": "2118579973",
+      "format_valid": true,
+      "normalization_actions": [
+        "retain_exact_required_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "name": {
+      "raw_prediction": "Kevin Correia .",
+      "normalized_prediction": "Kevin Correia",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "phone": {
+      "raw_prediction": "623.013-0751 )",
+      "normalized_prediction": "623-013-0751",
+      "format_valid": true,
+      "normalization_actions": [
+        "canonicalize_phone_from_10_recognized_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "zip_code": {
+      "raw_prediction": "BS281000",
+      "normalized_prediction": "BS281000",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    }
+  },
+  "Eval03": {
+    "address": {
+      "raw_prediction": "2223 E Oval Ave .",
+      "normalized_prediction": "2223 E Oval Ave .",
+      "format_valid": true,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "city": {
+      "raw_prediction": "Mesa .",
+      "normalized_prediction": "Mesa",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "date_of_birth": {
+      "raw_prediction": "0510812002.",
+      "normalized_prediction": "0510812002.",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "id_number": {
+      "raw_prediction": "245 221 3452 1",
+      "normalized_prediction": "245 221 3452 1",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "name": {
+      "raw_prediction": "Kevin DE Bruynk",
+      "normalized_prediction": "Kevin DE Bruynk",
+      "format_valid": true,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "phone": {
+      "raw_prediction": "632-495-6528 )",
+      "normalized_prediction": "632-495-6528",
+      "format_valid": true,
+      "normalization_actions": [
+        "canonicalize_phone_from_10_recognized_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "zip_code": {
+      "raw_prediction": "85209.",
+      "normalized_prediction": "85209",
+      "format_valid": true,
+      "normalization_actions": [
+        "retain_exact_required_digits"
+      ],
+      "pipeline_status": "ok"
+    }
+  },
+  "Eval04": {
+    "address": {
+      "raw_prediction": "233555 however they",
+      "normalized_prediction": "233555 however they",
+      "format_valid": true,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "city": {
+      "raw_prediction": "\" Burdenhead",
+      "normalized_prediction": "Burdenhead",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "date_of_birth": {
+      "raw_prediction": "03 1 12 1 20001 )",
+      "normalized_prediction": "03 1 12 1 20001 )",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "id_number": {
+      "raw_prediction": "569 843 9828 )",
+      "normalized_prediction": "5698439828",
+      "format_valid": true,
+      "normalization_actions": [
+        "retain_exact_required_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "name": {
+      "raw_prediction": "Micheal Olive !",
+      "normalized_prediction": "Micheal Olive",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "phone": {
+      "raw_prediction": "632 652, 4,000 . )",
+      "normalized_prediction": "632-652-4000",
+      "format_valid": true,
+      "normalization_actions": [
+        "canonicalize_phone_from_10_recognized_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "zip_code": {
+      "raw_prediction": "021/000",
+      "normalized_prediction": "021/000",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    }
+  },
+  "Eval05": {
+    "address": {
+      "raw_prediction": "1221 E Apache Blvd . \"",
+      "normalized_prediction": "1221 E Apache Blvd .",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_noise"
+      ],
+      "pipeline_status": "ok"
+    },
+    "city": {
+      "raw_prediction": "remove #",
+      "normalized_prediction": "remove",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "date_of_birth": {
+      "raw_prediction": "09124.12001",
+      "normalized_prediction": "09124.12001",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "id_number": {
+      "raw_prediction": "1236135319",
+      "normalized_prediction": "1236135319",
+      "format_valid": true,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "name": {
+      "raw_prediction": "vignesh Pathak ASS",
+      "normalized_prediction": "vignesh Pathak ASS",
+      "format_valid": true,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "phone": {
+      "raw_prediction": "624-931-9681 .",
+      "normalized_prediction": "624-931-9681",
+      "format_valid": true,
+      "normalization_actions": [
+        "canonicalize_phone_from_10_recognized_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "zip_code": {
+      "raw_prediction": "0328 (",
+      "normalized_prediction": "0328 (",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    }
+  },
+  "Eval06": {
+    "address": {
+      "raw_prediction": "3313 S.E. Fillmore",
+      "normalized_prediction": "3313 S.E. Fillmore",
+      "format_valid": true,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "city": {
+      "raw_prediction": "PHX 400",
+      "normalized_prediction": "PHX",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "date_of_birth": {
+      "raw_prediction": "10.15.1979",
+      "normalized_prediction": "10/15/1979",
+      "format_valid": true,
+      "normalization_actions": [
+        "canonicalize_date_from_8_recognized_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "id_number": {
+      "raw_prediction": "12032641381",
+      "normalized_prediction": "12032641381",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "name": {
+      "raw_prediction": "cianier Nova I",
+      "normalized_prediction": "cianier Nova I",
+      "format_valid": true,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "phone": {
+      "raw_prediction": "4 80.244.2801 )",
+      "normalized_prediction": "480-244-2801",
+      "format_valid": true,
+      "normalization_actions": [
+        "canonicalize_phone_from_10_recognized_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "zip_code": {
+      "raw_prediction": "-656.",
+      "normalized_prediction": "-656.",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    }
+  },
+  "Eval07": {
+    "address": {
+      "raw_prediction": "121(21 E Apache Blvd . )",
+      "normalized_prediction": "121(21 E Apache Blvd .",
+      "format_valid": false,
+      "normalization_actions": [
+        "strip_edge_noise"
+      ],
+      "pipeline_status": "ok"
+    },
+    "city": {
+      "raw_prediction": "rempement",
+      "normalized_prediction": "rempement",
+      "format_valid": true,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "date_of_birth": {
+      "raw_prediction": "01 for 1 2003 - I",
+      "normalized_prediction": "01 for 1 2003 - I",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "id_number": {
+      "raw_prediction": "1239 136394.",
+      "normalized_prediction": "1239136394",
+      "format_valid": true,
+      "normalization_actions": [
+        "retain_exact_required_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "name": {
+      "raw_prediction": "Dattaguru Dalvi I",
+      "normalized_prediction": "Dattaguru Dalvi I",
+      "format_valid": true,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "phone": {
+      "raw_prediction": "624-92I-9613 .",
+      "normalized_prediction": "624-92I-9613 .",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "zip_code": {
+      "raw_prediction": "0-000",
+      "normalized_prediction": "0-000",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    }
+  },
+  "Eval08": {
+    "address": {
+      "raw_prediction": "3020 E. Pierce )",
+      "normalized_prediction": "3020 E. Pierce",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_noise"
+      ],
+      "pipeline_status": "ok"
+    },
+    "city": {
+      "raw_prediction": "PHX-",
+      "normalized_prediction": "PHX",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "date_of_birth": {
+      "raw_prediction": "10.10,01.8841",
+      "normalized_prediction": "10.10,01.8841",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "id_number": {
+      "raw_prediction": "120003461600 .",
+      "normalized_prediction": "120003461600 .",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "name": {
+      "raw_prediction": "Tony Navarro I",
+      "normalized_prediction": "Tony Navarro I",
+      "format_valid": true,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "phone": {
+      "raw_prediction": "4 80.629. 1123 )",
+      "normalized_prediction": "480-629-1123",
+      "format_valid": true,
+      "normalization_actions": [
+        "canonicalize_phone_from_10_recognized_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "zip_code": {
+      "raw_prediction": "3000s .",
+      "normalized_prediction": "3000s .",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    }
+  },
+  "Eval09": {
+    "address": {
+      "raw_prediction": "8315 E. Petra Ave.000 )",
+      "normalized_prediction": "8315 E. Petra Ave.000",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_noise"
+      ],
+      "pipeline_status": "ok"
+    },
+    "city": {
+      "raw_prediction": "Gilbert 1957",
+      "normalized_prediction": "Gilbert",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "date_of_birth": {
+      "raw_prediction": "April 12 , 2005 04 -",
+      "normalized_prediction": "12/20/0504",
+      "format_valid": false,
+      "normalization_actions": [
+        "canonicalize_date_from_8_recognized_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "id_number": {
+      "raw_prediction": "1229221008.",
+      "normalized_prediction": "1229221008",
+      "format_valid": true,
+      "normalization_actions": [
+        "retain_exact_required_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "name": {
+      "raw_prediction": "Berlin Hannah Viado ... )",
+      "normalized_prediction": "Berlin Hannah Viado",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "phone": {
+      "raw_prediction": "602-516-0147.",
+      "normalized_prediction": "602-516-0147",
+      "format_valid": true,
+      "normalization_actions": [
+        "canonicalize_phone_from_10_recognized_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "zip_code": {
+      "raw_prediction": "BUILDINGS",
+      "normalized_prediction": "BUILDINGS",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    }
+  },
+  "Eval10": {
+    "address": {
+      "raw_prediction": "W. Petra Ave.",
+      "normalized_prediction": "W. Petra Ave.",
+      "format_valid": true,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "city": {
+      "raw_prediction": "Mesa-",
+      "normalized_prediction": "Mesa",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "date_of_birth": {
+      "raw_prediction": "05 MISS , 1986 -",
+      "normalized_prediction": "05 MISS , 1986 -",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "id_number": {
+      "raw_prediction": "123a121001.",
+      "normalized_prediction": "123a121001.",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "name": {
+      "raw_prediction": "Patricia Hailey Gonzalez ... )",
+      "normalized_prediction": "Patricia Hailey Gonzalez",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "phone": {
+      "raw_prediction": "602. 586-1227 ...",
+      "normalized_prediction": "602-586-1227",
+      "format_valid": true,
+      "normalization_actions": [
+        "canonicalize_phone_from_10_recognized_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "zip_code": {
+      "raw_prediction": "80124 -",
+      "normalized_prediction": "80124",
+      "format_valid": true,
+      "normalization_actions": [
+        "retain_exact_required_digits"
+      ],
+      "pipeline_status": "ok"
+    }
+  },
+  "Eval11": {
+    "address": {
+      "raw_prediction": "1 8 B. , Highland Group",
+      "normalized_prediction": "1 8 B. , Highland Group",
+      "format_valid": true,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "city": {
+      "raw_prediction": "scranton .",
+      "normalized_prediction": "scranton",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "date_of_birth": {
+      "raw_prediction": "04 128 ( 1975 )",
+      "normalized_prediction": "04 128 ( 1975 )",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "id_number": {
+      "raw_prediction": "163183 404.",
+      "normalized_prediction": "163183 404.",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "name": {
+      "raw_prediction": "Tomu Toha .",
+      "normalized_prediction": "Tomu Toha",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "phone": {
+      "raw_prediction": "362. 924-1124 )",
+      "normalized_prediction": "362-924-1124",
+      "format_valid": true,
+      "normalization_actions": [
+        "canonicalize_phone_from_10_recognized_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "zip_code": {
+      "raw_prediction": "0 1025 )",
+      "normalized_prediction": "01025",
+      "format_valid": true,
+      "normalization_actions": [
+        "retain_exact_required_digits"
+      ],
+      "pipeline_status": "ok"
+    }
+  },
+  "Eval12": {
+    "address": {
+      "raw_prediction": "1788 Dogwood Park .",
+      "normalized_prediction": "1788 Dogwood Park .",
+      "format_valid": true,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "city": {
+      "raw_prediction": "Long Island , NY !",
+      "normalized_prediction": "Long Island , NY",
+      "format_valid": false,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "date_of_birth": {
+      "raw_prediction": "12 1 14 1 2006 1",
+      "normalized_prediction": "12 1 14 1 2006 1",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "id_number": {
+      "raw_prediction": "7832241239 .",
+      "normalized_prediction": "7832241239",
+      "format_valid": true,
+      "normalization_actions": [
+        "retain_exact_required_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "name": {
+      "raw_prediction": "Emily Peters .",
+      "normalized_prediction": "Emily Peters",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "phone": {
+      "raw_prediction": "7644-313-4439",
+      "normalized_prediction": "7644-313-4439",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "zip_code": {
+      "raw_prediction": "30013000s",
+      "normalized_prediction": "30013000s",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    }
+  },
+  "Eval13": {
+    "address": {
+      "raw_prediction": "1221 E.APACIAE BLVD )",
+      "normalized_prediction": "1221 E.APACIAE BLVD",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_noise"
+      ],
+      "pipeline_status": "ok"
+    },
+    "city": {
+      "raw_prediction": "remove .",
+      "normalized_prediction": "remove",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "date_of_birth": {
+      "raw_prediction": "10/ 28,000",
+      "normalized_prediction": "10/ 28,000",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "id_number": {
+      "raw_prediction": "1233279643",
+      "normalized_prediction": "1233279643",
+      "format_valid": true,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "name": {
+      "raw_prediction": "remi Selvam 1951",
+      "normalized_prediction": "remi Selvam",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "phone": {
+      "raw_prediction": "602-B3-6522 . I",
+      "normalized_prediction": "602-B3-6522 . I",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "zip_code": {
+      "raw_prediction": "0.5281.",
+      "normalized_prediction": "05281",
+      "format_valid": true,
+      "normalization_actions": [
+        "retain_exact_required_digits"
+      ],
+      "pipeline_status": "ok"
+    }
+  },
+  "Eval14": {
+    "address": {
+      "raw_prediction": "1225 E university ,",
+      "normalized_prediction": "1225 E university",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_noise"
+      ],
+      "pipeline_status": "ok"
+    },
+    "city": {
+      "raw_prediction": "TEMPE 0-",
+      "normalized_prediction": "TEMPE",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "date_of_birth": {
+      "raw_prediction": "01 ( D.6 ( 200 (",
+      "normalized_prediction": "01 ( D.6 ( 200 (",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "id_number": {
+      "raw_prediction": "21 33 2695 3 2.",
+      "normalized_prediction": "2133269532",
+      "format_valid": true,
+      "normalization_actions": [
+        "retain_exact_required_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "name": {
+      "raw_prediction": "Athirai 58",
+      "normalized_prediction": "Athirai",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "phone": {
+      "raw_prediction": "60/753-6511.",
+      "normalized_prediction": "60/753-6511.",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "zip_code": {
+      "raw_prediction": "85 281.",
+      "normalized_prediction": "85281",
+      "format_valid": true,
+      "normalization_actions": [
+        "retain_exact_required_digits"
+      ],
+      "pipeline_status": "ok"
+    }
+  },
+  "Eval15": {
+    "address": {
+      "raw_prediction": "1221 E Apache Blvd .",
+      "normalized_prediction": "1221 E Apache Blvd .",
+      "format_valid": true,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "city": {
+      "raw_prediction": "tempe .",
+      "normalized_prediction": "tempe",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "date_of_birth": {
+      "raw_prediction": "12-01801998",
+      "normalized_prediction": "12-01801998",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "id_number": {
+      "raw_prediction": "1201199812.",
+      "normalized_prediction": "1201199812",
+      "format_valid": true,
+      "normalization_actions": [
+        "retain_exact_required_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "name": {
+      "raw_prediction": "Shyam Lopes",
+      "normalized_prediction": "Shyam Lopes",
+      "format_valid": true,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "phone": {
+      "raw_prediction": "5024550749 .",
+      "normalized_prediction": "502-455-0749",
+      "format_valid": true,
+      "normalization_actions": [
+        "canonicalize_phone_from_10_recognized_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "zip_code": {
+      "raw_prediction": "0.2521 .",
+      "normalized_prediction": "02521",
+      "format_valid": true,
+      "normalization_actions": [
+        "retain_exact_required_digits"
+      ],
+      "pipeline_status": "ok"
+    }
+  },
+  "Eval16": {
+    "address": {
+      "raw_prediction": "121 ) Apache Blvd . )",
+      "normalized_prediction": "121 ) Apache Blvd .",
+      "format_valid": false,
+      "normalization_actions": [
+        "strip_edge_noise"
+      ],
+      "pipeline_status": "ok"
+    },
+    "city": {
+      "raw_prediction": "tempe .",
+      "normalized_prediction": "tempe",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "date_of_birth": {
+      "raw_prediction": "12-12-2002 )",
+      "normalized_prediction": "12/12/2002",
+      "format_valid": true,
+      "normalization_actions": [
+        "canonicalize_date_from_8_recognized_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "id_number": {
+      "raw_prediction": "12-00004878 . )",
+      "normalized_prediction": "1200004878",
+      "format_valid": true,
+      "normalization_actions": [
+        "retain_exact_required_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "name": {
+      "raw_prediction": "Sherwin Robinson who",
+      "normalized_prediction": "Sherwin Robinson who",
+      "format_valid": true,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "phone": {
+      "raw_prediction": "602 566 0789. I",
+      "normalized_prediction": "602-566-0789",
+      "format_valid": true,
+      "normalization_actions": [
+        "canonicalize_phone_from_10_recognized_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "zip_code": {
+      "raw_prediction": "85281 0.",
+      "normalized_prediction": "85281 0.",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    }
+  },
+  "Eval17": {
+    "address": {
+      "raw_prediction": "1881 E Apache Blvd ,",
+      "normalized_prediction": "1881 E Apache Blvd",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_noise"
+      ],
+      "pipeline_status": "ok"
+    },
+    "city": {
+      "raw_prediction": "rempe .",
+      "normalized_prediction": "rempe",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "date_of_birth": {
+      "raw_prediction": "12 ( 2/644",
+      "normalized_prediction": "12 ( 2/644",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "id_number": {
+      "raw_prediction": "987-333-084 .",
+      "normalized_prediction": "987-333-084 .",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "name": {
+      "raw_prediction": "Angela Sara Justin",
+      "normalized_prediction": "Angela Sara Justin",
+      "format_valid": true,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "phone": {
+      "raw_prediction": "692443. Fold )",
+      "normalized_prediction": "692443. Fold )",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "zip_code": {
+      "raw_prediction": "10'",
+      "normalized_prediction": "10'",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    }
+  },
+  "Eval18": {
+    "address": {
+      "raw_prediction": "135. W. Saint Blvd . )",
+      "normalized_prediction": "135. W. Saint Blvd .",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_noise"
+      ],
+      "pipeline_status": "ok"
+    },
+    "city": {
+      "raw_prediction": "game .",
+      "normalized_prediction": "game",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "date_of_birth": {
+      "raw_prediction": "08 1 15 1, 2000",
+      "normalized_prediction": "08 1 15 1, 2000",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "id_number": {
+      "raw_prediction": "1219619366",
+      "normalized_prediction": "1219619366",
+      "format_valid": true,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "name": {
+      "raw_prediction": "Janice Milton",
+      "normalized_prediction": "Janice Milton",
+      "format_valid": true,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "phone": {
+      "raw_prediction": "452 - 137-1523 )",
+      "normalized_prediction": "452-137-1523",
+      "format_valid": true,
+      "normalization_actions": [
+        "canonicalize_phone_from_10_recognized_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "zip_code": {
+      "raw_prediction": "85.582.",
+      "normalized_prediction": "85582",
+      "format_valid": true,
+      "normalization_actions": [
+        "retain_exact_required_digits"
+      ],
+      "pipeline_status": "ok"
+    }
+  },
+  "Eval19": {
+    "address": {
+      "raw_prediction": "118.S. Mesa Drive ,",
+      "normalized_prediction": "118.S. Mesa Drive",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_noise"
+      ],
+      "pipeline_status": "ok"
+    },
+    "city": {
+      "raw_prediction": "MESA 600-",
+      "normalized_prediction": "MESA",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "date_of_birth": {
+      "raw_prediction": "061071 2001-",
+      "normalized_prediction": "061071 2001-",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "id_number": {
+      "raw_prediction": "1219659273",
+      "normalized_prediction": "1219659273",
+      "format_valid": true,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "name": {
+      "raw_prediction": "Raymond Reagan .",
+      "normalized_prediction": "Raymond Reagan",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "phone": {
+      "raw_prediction": "480-359-123.",
+      "normalized_prediction": "480-359-123.",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "zip_code": {
+      "raw_prediction": "89. 9.2525",
+      "normalized_prediction": "89. 9.2525",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    }
+  },
+  "Eval20": {
+    "address": {
+      "raw_prediction": "N Apache Blvd . )",
+      "normalized_prediction": "N Apache Blvd .",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_noise"
+      ],
+      "pipeline_status": "ok"
+    },
+    "city": {
+      "raw_prediction": "Peoria 0 0",
+      "normalized_prediction": "Peoria",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "date_of_birth": {
+      "raw_prediction": "04 - 11 - 1995.",
+      "normalized_prediction": "04/11/1995",
+      "format_valid": true,
+      "normalization_actions": [
+        "canonicalize_date_from_8_recognized_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "id_number": {
+      "raw_prediction": "123 ABC 678.",
+      "normalized_prediction": "123 ABC 678.",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "name": {
+      "raw_prediction": "George Russel ... .",
+      "normalized_prediction": "George Russel",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "phone": {
+      "raw_prediction": "04842653271 )",
+      "normalized_prediction": "04842653271 )",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "zip_code": {
+      "raw_prediction": "6rds !",
+      "normalized_prediction": "6rds !",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    }
+  },
+  "Eval21": {
+    "address": {
+      "raw_prediction": "E Apache Blvd . I",
+      "normalized_prediction": "E Apache Blvd . I",
+      "format_valid": true,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "city": {
+      "raw_prediction": "Phoenix 500",
+      "normalized_prediction": "Phoenix",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "date_of_birth": {
+      "raw_prediction": "08-12-2000s",
+      "normalized_prediction": "08/12/2000",
+      "format_valid": true,
+      "normalization_actions": [
+        "canonicalize_date_from_8_recognized_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "id_number": {
+      "raw_prediction": "ABCD10043.",
+      "normalized_prediction": "ABCD10043.",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "name": {
+      "raw_prediction": "Mary John 1951",
+      "normalized_prediction": "Mary John",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "phone": {
+      "raw_prediction": "911-119-911.",
+      "normalized_prediction": "911-119-911.",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "zip_code": {
+      "raw_prediction": "89.add #",
+      "normalized_prediction": "89.add #",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    }
+  },
+  "Eval22": {
+    "address": {
+      "raw_prediction": "610w.R.O SALADO. )",
+      "normalized_prediction": "610w.R.O SALADO.",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_noise"
+      ],
+      "pipeline_status": "ok"
+    },
+    "city": {
+      "raw_prediction": "Brussels 0 0",
+      "normalized_prediction": "Brussels",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "date_of_birth": {
+      "raw_prediction": "01/644,000.",
+      "normalized_prediction": "01/64/4000",
+      "format_valid": false,
+      "normalization_actions": [
+        "canonicalize_date_from_8_recognized_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "id_number": {
+      "raw_prediction": "9934719815.",
+      "normalized_prediction": "9934719815",
+      "format_valid": true,
+      "normalization_actions": [
+        "retain_exact_required_digits"
+      ],
+      "pipeline_status": "ok"
+    },
+    "name": {
+      "raw_prediction": "Max Verstappen .",
+      "normalized_prediction": "Max Verstappen",
+      "format_valid": true,
+      "normalization_actions": [
+        "strip_edge_nonletters"
+      ],
+      "pipeline_status": "ok"
+    },
+    "phone": {
+      "raw_prediction": "GIOFINAL PRO SANANCED",
+      "normalized_prediction": "GIOFINAL PRO SANANCED",
+      "format_valid": false,
+      "normalization_actions": [],
+      "pipeline_status": "ok"
+    },
+    "zip_code": {
+      "raw_prediction": "85 281.",
+      "normalized_prediction": "85281",
+      "format_valid": true,
+      "normalization_actions": [
+        "retain_exact_required_digits"
+      ],
+      "pipeline_status": "ok"
+    }
+  }
+}

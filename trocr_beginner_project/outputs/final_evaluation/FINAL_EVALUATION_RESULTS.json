@@ -1,0 +1,36 @@
+{
+  "timestamp_utc": "2026-12-29T21:36:31.664547+00:00",
+  "frozen_config_sha256": "8ca6b8352e6f7292ebc02d26fa194b5afbe9e9104a71c60ec08b910dd77f7bcc",
+  "forms": 22,
+  "field_cases": 154,
+  "alignment_success_forms": 22,
+  "alignment_total_forms": 22,
+  "baseline": {
+    "average_cer": 0.5154786210164461,
+    "average_wer": 1.702380952380952,
+    "exact_fields": 8,
+    "exact_field_match": 0.05194805194805195,
+    "format_valid": 27
+  },
+  "field_aware": {
+    "average_cer": 0.3235137589850408,
+    "average_wer": 0.9675324675324676,
+    "exact_fields": 57,
+    "exact_field_match": 0.37012987012987014,
+    "format_valid": 102
+  },
+  "paired": {
+    "cer_improved": 82,
+    "cer_unchanged": 71,
+    "cer_worsened": 1,
+    "recovered_exact": 49,
+    "lost_exact": 0,
+    "net_exact_gain": 49,
+    "mcnemar_exact_p": 3.552713678800501e-15
+  },
+  "document_exact": {
+    "baseline": 0,
+    "field_aware": 0,
+    "documents": 22
+  }
+}
